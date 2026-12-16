@@ -1,0 +1,273 @@
+{
+  "belt": {
+    "x_range": [
+      -1.6,
+      1.6
+    ],
+    "half_width": 0.2,
+    "top_z": 0.8,
+    "period": 0.1,
+    "spawn_x": -1.4500000000000002,
+    "joint": "belt_slide"
+  },
+  "stock_shelf": {
+    "x": -2.3,
+    "top": 0.45,
+    "cols": 6,
+    "rows": 4,
+    "pitch": 0.11
+  },
+  "reject_bin": {
+    "x": 1.7200000000000002,
+    "half": [
+      0.15,
+      0.25
+    ],
+    "rim": 0.7,
+    "floor": 0.3
+  },
+  "arms": {
+    "a": {
+      "base_xyz": [
+        -0.7,
+        0.62,
+        0.86
+      ],
+      "side": "back"
+    },
+    "b": {
+      "base_xyz": [
+        0.7,
+        0.62,
+        0.86
+      ],
+      "side": "back"
+    },
+    "c": {
+      "base_xyz": [
+        -0.7,
+        -0.62,
+        0.86
+      ],
+      "side": "front"
+    },
+    "d": {
+      "base_xyz": [
+        0.7,
+        -0.62,
+        0.86
+      ],
+      "side": "front"
+    }
+  },
+  "categories": [
+    "red",
+    "blue",
+    "green",
+    "yellow"
+  ],
+  "bins": {
+    "back_red": {
+      "category": "red",
+      "side": "back",
+      "drop_site": "bin_back_red_drop",
+      "center": [
+        -0.255,
+        0.62,
+        0.71
+      ]
+    },
+    "back_blue": {
+      "category": "blue",
+      "side": "back",
+      "drop_site": "bin_back_blue_drop",
+      "center": [
+        -0.085,
+        0.62,
+        0.71
+      ]
+    },
+    "back_green": {
+      "category": "green",
+      "side": "back",
+      "drop_site": "bin_back_green_drop",
+      "center": [
+        0.085,
+        0.62,
+        0.71
+      ]
+    },
+    "back_yellow": {
+      "category": "yellow",
+      "side": "back",
+      "drop_site": "bin_back_yellow_drop",
+      "center": [
+        0.255,
+        0.62,
+        0.71
+      ]
+    },
+    "front_red": {
+      "category": "red",
+      "side": "front",
+      "drop_site": "bin_front_red_drop",
+      "center": [
+        -0.255,
+        -0.62,
+        0.71
+      ]
+    },
+    "front_blue": {
+      "category": "blue",
+      "side": "front",
+      "drop_site": "bin_front_blue_drop",
+      "center": [
+        -0.085,
+        -0.62,
+        0.71
+      ]
+    },
+    "front_green": {
+      "category": "green",
+      "side": "front",
+      "drop_site": "bin_front_green_drop",
+      "center": [
+        0.085,
+        -0.62,
+        0.71
+      ]
+    },
+    "front_yellow": {
+      "category": "yellow",
+      "side": "front",
+      "drop_site": "bin_front_yellow_drop",
+      "center": [
+        0.255,
+        -0.62,
+        0.71
+      ]
+    }
+  },
+  "items": [
+    {
+      "name": "item_01_red_box",
+      "category": "red",
+      "shape": "box"
+    },
+    {
+      "name": "item_02_blue_box",
+      "category": "blue",
+      "shape": "box"
+    },
+    {
+      "name": "item_03_green_box",
+      "category": "green",
+      "shape": "box"
+    },
+    {
+      "name": "item_04_yellow_box",
+      "category": "yellow",
+      "shape": "box"
+    },
+    {
+      "name": "item_05_red_cylinder",
+      "category": "red",
+      "shape": "cylinder"
+    },
+    {
+      "name": "item_06_blue_cylinder",
+      "category": "blue",
+      "shape": "cylinder"
+    },
+    {
+      "name": "item_07_green_cylinder",
+      "category": "green",
+      "shape": "cylinder"
+    },
+    {
+      "name": "item_08_yellow_cylinder",
+      "category": "yellow",
+      "shape": "cylinder"
+    },
+    {
+      "name": "item_09_red_sphere",
+      "category": "red",
+      "shape": "sphere"
+    },
+    {
+      "name": "item_10_blue_sphere",
+      "category": "blue",
+      "shape": "sphere"
+    },
+    {
+      "name": "item_11_green_sphere",
+      "category": "green",
+      "shape": "sphere"
+    },
+    {
+      "name": "item_12_yellow_sphere",
+      "category": "yellow",
+      "shape": "sphere"
+    },
+    {
+      "name": "item_13_red_box",
+      "category": "red",
+      "shape": "box"
+    },
+    {
+      "name": "item_14_blue_box",
+      "category": "blue",
+      "shape": "box"
+    },
+    {
+      "name": "item_15_green_box",
+      "category": "green",
+      "shape": "box"
+    },
+    {
+      "name": "item_16_yellow_box",
+      "category": "yellow",
+      "shape": "box"
+    },
+    {
+      "name": "item_17_red_cylinder",
+      "category": "red",
+      "shape": "cylinder"
+    },
+    {
+      "name": "item_18_blue_cylinder",
+      "category": "blue",
+      "shape": "cylinder"
+    },
+    {
+      "name": "item_19_green_cylinder",
+      "category": "green",
+      "shape": "cylinder"
+    },
+    {
+      "name": "item_20_yellow_cylinder",
+      "category": "yellow",
+      "shape": "cylinder"
+    },
+    {
+      "name": "item_21_red_sphere",
+      "category": "red",
+      "shape": "sphere"
+    },
+    {
+      "name": "item_22_blue_sphere",
+      "category": "blue",
+      "shape": "sphere"
+    },
+    {
+      "name": "item_23_green_sphere",
+      "category": "green",
+      "shape": "sphere"
+    },
+    {
+      "name": "item_24_yellow_sphere",
+      "category": "yellow",
+      "shape": "sphere"
+    }
+  ]
+}

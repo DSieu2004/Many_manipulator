@@ -1,0 +1,10 @@
+{
+  "source_run": "20261029_155503_901448651",
+  "source_directory": "/home/dinhsieu/dual_manipulator/reports/assembly/20261029_155503_901448651",
+  "control_signals_sha256": "80821bf6b5d7579d964d896db8aa3fd415661b7b2ddebff2d9ff99cb4c6ae18c",
+  "rows": 63501,
+  "sampling_hz": 500.0,
+  "first_time_s": 0,
+  "last_time_s": 127,
+  "note": "Plots use the saved complete physics recording; raw CSV files remain in the source run."
+}

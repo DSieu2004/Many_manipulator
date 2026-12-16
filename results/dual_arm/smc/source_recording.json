@@ -1,0 +1,9 @@
+{
+  "source_run": "20261030_082408_358051679",
+  "source_directory": "/home/dinhsieu/dual_manipulator/reports/assembly/20261030_082408_358051679",
+  "control_signals_sha256": "30d97162d156681431bf0e72e2fca2328244ec91a041757f4df3f85195142355",
+  "rows": 62367,
+  "sampling_hz": 500,
+  "controller": "smc",
+  "notes": "Raw CSV stays in source run; exported plots and controlled benchmark data are preserved here."
+}

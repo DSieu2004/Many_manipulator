@@ -1,0 +1,342 @@
+% UTF-8 Vietnamese manuscript; use the workspace Tectonic build recipe.
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=19mm,bottom=20mm,left=18mm,right=18mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Liberation Serif}
+\setsansfont{DejaVu Sans}[Scale=0.88]
+\setmonofont{DejaVu Sans Mono}[Scale=0.76]
+\usepackage{amsmath,amssymb,bm,graphicx,booktabs,array,tabularx,multirow}
+\usepackage{xcolor,caption,subcaption,enumitem,fancyhdr,tikz,placeins,stfloats}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{url}
+\hypersetup{pdftitle={Phối hợp cấp và lắp bu-lông bằng hai tay máy UR10e với cuRobo và SMC},pdfauthor={Dự án dual_manipulator},pdfsubject={Bản thảo nghiên cứu mô phỏng ROS 2 - MuJoCo}}
+\input{metrics.tex}
+\input{joint_rows.tex}
+\input{bolt_rows.tex}
+\graphicspath{{figures/}{evidence/}}
+\setlength{\columnsep}{6.5mm}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{1.3pt}
+\setlength{\emergencystretch}{1.2em}
+\setlist{nosep,leftmargin=*}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\contentsname}{Nội dung}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily Phối hợp hai tay máy UR10e}
+\fancyhead[R]{\small\sffamily ROS 2 / MuJoCo / cuRobo / SMC}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\sat}{\operatorname{sat}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\figwide}[4]{\begin{figure*}[tb]\centering\includegraphics[width=#3\textwidth]{#1}\caption{#2}\label{#4}\end{figure*}}
+\begin{document}
+\twocolumn[{
+\begin{center}
+{\LARGE\bfseries Phối hợp cấp và lắp bu-lông bằng hai tay máy UR10e\\[2mm]
+trên ROS 2–MuJoCo với lập quỹ đạo cuRobo\\[2mm]
+và điều khiển trượt lớp biên}\par
+\vspace{3mm}
+{\large Dự án \texttt{dual\_manipulator}}\par
+\vspace{1mm}
+{\small Bản thảo nghiên cứu dựa trên thực nghiệm mô phỏng • 30 tháng 10 năm 2026}\par
+\end{center}
+\begin{center}\begin{minipage}{0.96\textwidth}
+\textbf{Tóm tắt—}Bài báo trình bày một trạm lắp ráp mô phỏng gồm hai tay máy UR10e tích hợp gripper Robotiq 2F-85 và cơ cấu spindle. Kiến trúc kết hợp ROS 2 cho giao tiếp và điều phối, cuRoboV2 cho lập quỹ đạo bằng GPU, MuJoCo cho động lực học và tiếp xúc, cùng bộ điều khiển trượt hỗ trợ mô hình với lớp biên bão hòa cho 12 khớp chính. Hai tay được phân vai theo quan hệ phụ thuộc vật: tay trái cấp bu-lông qua một ổ trung chuyển, tay phải nhận chính vật đó để lắp/vặn; việc chuẩn bị bu-lông tiếp theo chồng thời gian với thao tác vặn hiện tại. Một phiên thử với sáu bu-lông hoàn tất 6/6 tác vụ, ghi \SampleCount{} mẫu ở 500 Hz trong \Duration{} giây mô phỏng. Thời gian cấp ốc thực sự chồng với spindle đang quay đạt \Overlap{} giây; sai số bám RMS tổng hợp của 12 khớp là \(3.836\times10^{-5}\) rad, sai số vị trí cuối lớn nhất theo phương ngang là \XYMax{} mm. Các kết quả minh chứng tính khả thi của kiến trúc trong cấu hình đã thử. Phạm vi kết luận giới hạn ở mô phỏng có trạng thái đầy đủ, điều khiển lấy mẫu và mô hình ren giảm bậc; chưa xác lập bảo đảm ổn định khi bão hòa, độ tin cậy thống kê hay hiệu quả trên robot thật.
+
+\vspace{2mm}\textbf{Từ khóa—}hai tay máy; phối hợp bất đồng bộ; sliding mode control; cuRobo; ROS 2; MuJoCo; lắp ráp bu-lông.
+\end{minipage}\end{center}\vspace{3mm}
+}]
+
+\section{Giới thiệu}
+Hai robot cùng chuyển động chưa đủ để tạo nên một quy trình hợp tác. Trong lắp ráp, quan hệ hỗ trợ xuất hiện khi kết quả của robot này trở thành đầu vào cho robot kia, đồng thời những phần việc độc lập có thể diễn ra chồng thời gian. Một ví dụ cụ thể là robot cấp chi tiết chuẩn bị bu-lông kế tiếp trong khi robot lắp hoàn thành thao tác vặn hiện tại. Kiến trúc phải quản lý đồng thời trạng thái vật, quyền truy cập vùng làm việc chung, quỹ đạo và khả năng bám của cơ cấu chấp hành.
+
+ROS 2 cung cấp nền tảng giao tiếp mô-đun cho các thành phần robot~\cite{ros2}. MuJoCo cho phép mô hình hóa động lực học đa vật thể, tiếp xúc và ràng buộc~\cite{mujoco,mujoco-docs}. cuRobo khai thác tính toán song song trên GPU cho động học ngược và tối ưu chuyển động~\cite{curobo,curobov2}. Bài toán còn lại ở mức ứng dụng là gắn các công cụ này với một trình tự hợp tác có điều kiện chuyển bước rõ ràng và một bộ điều khiển mô-men có thể kiểm chứng từ dữ liệu.
+
+Nghiên cứu này đóng góp ở mức tích hợp và đánh giá một hệ thống cụ thể: (i) phân vai cấp–lắp với một ổ trung chuyển chứa một vật; (ii) ghép lập quỹ đạo 12 khớp với thực thi action riêng từng tay và kiểm tra hình học theo thời gian; (iii) triển khai SMC lớp biên ở 500 Hz và kiểm tra các thành phần mô-men từ dữ liệu; (iv) cung cấp đồ thị, chỉ số và nguồn bằng chứng cho toàn bộ chu trình. Đây không phải đề xuất một biến thể SMC hoặc thuật toán lập quỹ đạo mới.
+
+\section{Mô hình trạm và kiến trúc hệ thống}
+\subsection{Cấu hình cơ khí và hệ tọa độ}
+Trạm gồm hai UR10e sáu khớp chính, mỗi tay có gripper Robotiq 2F-85 và spindle riêng. Gốc hai tay đặt tại \((-0.7,0.2,0.86)\) m và \((0.7,0.2,0.86)\) m trong hệ tọa độ thế giới; khoảng cách hai đế là 1.4 m. Mặt bàn ở cao độ 0.8 m. Khay cấp có sáu bu-lông ở phía sau bên trái, còn đồ gá có sáu lỗ trên hai cột giữa bàn.
+
+TCP (\emph{Tool Center Point}) là điểm làm việc dùng để mô tả đích chuyển động của dụng cụ. Trong mô hình này, TCP quy chiếu tới vị trí kẹp ở đầu gripper; pose TCP gồm vị trí và hướng. Đích được xây dựng trong hệ tọa độ thế giới. Ký hiệu \(q\in\R^{12}\) chỉ các khớp cánh tay, không bao gồm tọa độ ngón kẹp, spindle hoặc vật tự do.
+
+Ổ trung chuyển tại \((-0.18,0.74,0.925)\) m là một vị trí đặt bu-lông có giá đỡ. Vật được gắp và thả thông qua tiếp xúc, ma sát và trọng lực. Không sử dụng weld giữa vật và gripper. Hình~\ref{fig:scene} thể hiện trạng thái dựng lại từ dữ liệu gốc khi tay phải vặn và tay trái đang cấp chi tiết.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.87\textwidth]{scene_recorded.png}
+\caption{Trạm hai UR10e trong MuJoCo. Ảnh được dựng lại từ một trạng thái đã ghi trong phiên thực nghiệm, tại thời điểm cấp ốc chồng với vặn; không chạy thêm một chu trình động lực học để tạo ảnh. Khay cấp và ổ trung chuyển nằm ở phía sau, đồ gá sáu lỗ nằm giữa bàn.}
+\label{fig:scene}
+\end{figure*}
+
+\subsection{Phân tách chức năng và tài nguyên tính toán}
+Nút mô phỏng và điều khiển viết bằng C++, trong khi tầng lập quỹ đạo, điều phối tác vụ và vẽ đồ thị dùng Python. Bước vật lý là \(T_s=0.002\) s với bộ tích phân \emph{implicitfast}. RTX 4050 Laptop GPU phục vụ CUDA của cuRobo và hiển thị OpenGL; vòng động lực học MuJoCo native của cấu hình này chạy trên CPU. Vì vậy, mô tả ``dùng GPU'' không đồng nghĩa toàn bộ mô phỏng vật lý chạy trên GPU.
+
+Hình~\ref{fig:architecture} mô tả luồng dữ liệu. Bộ điều phối gửi action quỹ đạo riêng cho từng tay và action kẹp riêng. Lệnh kết hợp 12 khớp được dùng khi cần cùng đỗ tay. Tầng SMC luôn điều khiển cả 12 khớp, kể cả khi một tay giữ tư thế. Bộ ghi C++ thu mẫu tại từng bước vật lý; giao diện đọc CSV đang tăng và vẽ lại với mục tiêu 10 Hz.
+
+\begin{figure*}[tb]
+\centering
+\begin{tikzpicture}[font=\small\sffamily,>=Latex,node distance=7mm,
+box/.style={draw=black!55,rounded corners=2pt,align=center,minimum height=12mm,text width=35mm,fill=blue!4},
+a/.style={->,thick,draw=black!65}]
+\node[box] (tasks) {Điều phối cấp–lắp\\Vật + khóa vùng};
+\node[box,right=of tasks] (plan) {cuRobo / GPU\\Quỹ đạo + kiểm tra};
+\node[box,right=of plan] (smc) {ROS action + SMC\\C++ / 500 Hz};
+\node[box,right=of smc] (sim) {MuJoCo / CPU\\Tiếp xúc + động lực};
+\node[box,below=of sim] (log) {CSV theo bước vật lý\\+ sự kiện tác vụ};
+\node[box,left=of log] (plots) {Đồ thị trực tiếp\\Mục tiêu 10 Hz};
+\draw[a] (tasks)--(plan);\draw[a] (plan)--(smc);\draw[a] (smc)--(sim);
+\draw[a] (sim)--(log);\draw[a] (log)--(plots);
+\draw[a] (sim.north) -- ++(0,7mm) -| (tasks.north);
+\draw[a] (sim.south west) -- (smc.south east);
+\end{tikzpicture}
+\caption{Kiến trúc thực thi. Phản hồi trạng thái khớp và vật hỗ trợ điều phối, lập quỹ đạo và điều khiển. Tốc độ 500 Hz là theo thời gian mô phỏng; khả năng đáp ứng thời gian thực trên robot thật chưa được kiểm chứng.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Mô hình gắp và ren giảm bậc}
+Sau khi chuyển đến lỗ lắp, bu-lông chỉ được bắt vào ray ren khi tâm đầu bu-lông cách vị trí vào ren dưới 5 mm, độ nghiêng trục dưới 0.10 rad, sai lệch ngang của đầu trục dưới 1.5 mm và cả hai pad có tiếp xúc vật lý. Sau đó, một weld nối bu-lông với cơ cấu dẫn hướng có cặp tọa độ quay–tịnh tiến, không nối vật với gripper.
+
+Quan hệ xoắn ốc được mô tả bằng
+\begin{equation}
+ z_{\mathrm{ins}}=\frac{p}{2\pi}\theta,\qquad
+ p=0.004\ \mathrm{m/vòng}.
+ \label{eq:helix}
+\end{equation}
+Hành trình danh định 20 mm tương ứng năm vòng. Ở hệ số tốc độ 2.0, chuyển động vặn tham chiếu có thời lượng 16 s cho mỗi bu-lông. Đây là mô hình ren giải tích giảm bậc; chưa mô hình hóa từng sườn ren, torque siết đạt chuẩn hoặc lỗi chéo ren.
+
+\section{Lập quỹ đạo và điều phối hợp tác}
+\subsection{Quỹ đạo toàn cục và chuyển động công nghệ}
+Mô hình động học phục vụ cuRobo được xuất từ MJCF đã biên dịch. Cả 12 khớp và hai TCP có mặt trong bài toán lập quỹ đạo. Quỹ đạo toàn cục dùng nhiều hạt giống IK/tối ưu và CUDA graph. Các đoạn tiếp cận ngắn theo phương thẳng đứng được tính bằng IK Jacobian giảm chấn trong MuJoCo để giữ hướng dụng cụ.
+
+Khi lập chuyển động cho một tay, pose TCP của tay kia được dùng làm mục tiêu giữ tư thế trong bài toán tối ưu kết hợp. Các thay đổi khớp của tay không được điều khiển mà optimizer đề xuất không được gửi xuống robot. Thay vào đó, kiểm tra quỹ đạo ghép chuyển động sắp gửi với tham chiếu đã chấp nhận của tay kia, theo các thời điểm tương ứng từ feedback action. Khi tay kia không có chuyển động đang chạy, dùng tư thế đo hiện tại.
+
+Khối bao kín đồ gá trong planner lấp cả các lỗ lắp và có thể gây báo va chạm giả với dụng cụ đã bắt ren. Trong giai đoạn này, khối bao đồ gá được bỏ khỏi bài toán toàn cục; bước kiểm tra MuJoCo phía sau vẫn dùng hình học đồ gá và lỗ thật. Do đó, việc chấp nhận action phụ thuộc kiểm tra hình học, không chỉ phụ thuộc cờ thành công của cuRobo.
+
+\subsection{Kiểm tra hình học và tham chiếu}
+Quỹ đạo hai tay và vật đang cầm được kiểm tra ở các mẫu có gia số khớp không quá 0.01 rad. Tiếp xúc dự định giữa gripper và vật được phân biệt với va chạm ngoài ý muốn. Vật chỉ được kiểm tra như vật mang theo sau khi đã gắp; vật đang tiếp cận vẫn ở pose hiện tại. Khi tay trái cấp trong lúc tay phải vặn, yêu cầu khoảng hở giữa hai tay ở các mẫu đánh giá ít nhất 0.12 m.
+
+Kiểm tra trên là một bộ lọc hình học có lấy mẫu. Nó chưa phải chứng minh tránh va chạm liên tục, đặc biệt khi xét sai số đồng bộ thời gian, chuyển động quay spindle và sai khác giữa số đo với tham chiếu. Vòng mô phỏng còn có giám sát tiếp xúc để dừng khi phát hiện xuyên sâu ngoài ý muốn giữa hai tay hoặc với bàn.
+
+Các waypoint vị trí được nội suy quintic Hermite liên tục \(C^2\) để sinh đồng nhất \(q_d,\dot q_d,\ddot q_d\). Vận tốc và gia tốc ở hai đầu action bằng không. Các đoạn trong cùng action được nối để tránh điểm dừng nhân tạo giữa các waypoint; việc kết thúc một action vẫn có điều kiện dừng tương ứng.
+
+\subsection{Máy trạng thái cấp–lắp và khóa vùng}
+Ổ trung chuyển được mô tả bằng trạng thái \(b\in\{\varnothing,\mathrm{ID}_{\mathrm{bolt}}\}\) và chủ sở hữu \(o\in\{\varnothing,L,R\}\). Tay trái chỉ được chiếm vùng khi ổ rỗng, tay phải chỉ được chiếm khi ổ có vật. Không tay nào được vào khi \(o\ne\varnothing\). Quyền sở hữu được giữ cho đến khi tay hiện tại rút khỏi vùng, không giải phóng ngay khi đóng/mở gripper.
+
+\begin{table}[t]
+\centering\caption{Các pha và điều kiện chuyển bước chính.}
+\label{tab:states}\small
+\begin{tabularx}{\columnwidth}{@{}p{18mm}X@{}}\toprule
+Pha & Điều kiện hoàn tất / chuyển bước\\\midrule
+Cấp vật & Tay trái nâng bu-lông thực tế ít nhất 0.10 m.\\
+Đặt vào ổ & Pose vật đạt sai số XY dưới 8 mm và Z dưới 4 mm; tay trái đã rút.\\
+Nhận vật & Tay phải lấy đúng ID đã giao và kiểm tra nâng thực tế.\\
+Rời vùng & Tay phải chuyển đến vùng lắp rồi mới nhả khóa trung chuyển.\\
+Bắt ren & Đạt các điều kiện căn trục và tiếp xúc hai pad.\\
+Vặn/lấy tiếp & Action vặn chạy độc lập; tay trái chuẩn bị vật kế tiếp.\\
+Hoàn tất & Kiểm tra độ sâu, số vòng, dư lượng ren và pose cuối.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Trình tự của một công việc có thể viết thành
+\begin{equation}
+\mathrm{Feed}_k\prec\mathrm{Receive}_k\prec\mathrm{Install}_k,
+\end{equation}
+trong khi \(\mathrm{Feed}_{k+1}\) được phép chồng thời gian với \(\mathrm{Install}_k\). Khác với đồng bộ theo từng pha, ở đây việc kết thúc một pha của tay trái không yêu cầu tay phải cùng kết thúc một pha tương ứng. Tuy vậy, đây vẫn là lịch pipeline theo sự kiện cho một tác vụ đã định, chưa phải bộ tối ưu lịch tổng quát hay cơ chế dự báo phục hồi mọi lỗi.
+
+\section{Điều khiển trượt hỗ trợ mô hình}
+\subsection{Mô hình động lực học và mặt trượt}
+Xét các tọa độ cánh tay \(q\in\R^{12}\), với mô hình rút gọn
+\begin{equation}
+ M_{AA}(q)\ddot q+h_A(q,\dot q)-p_A(q,\dot q)
+ =\tau+d_A.
+ \label{eq:dyn}
+\end{equation}
+Trong đó \(M_{AA}\) là khối quán tính của 12 khớp chính; \(h_A\) gồm trọng lực, Coriolis và ly tâm; \(p_A\) là lực thụ động. \(d_A\) gom ảnh hưởng tiếp xúc, ràng buộc và ghép với ngón kẹp/spindle. Dạng này không giả sử các tọa độ ngoài cánh tay có gia tốc thực bằng không; ảnh hưởng bị lược bỏ nằm trong \(d_A\).
+
+Đặt sai số và biến trượt
+\begin{equation}
+ e=q-q_d,\qquad \dot e=\dot q-\dot q_d,\qquad
+ s=\dot e+\Lambda e.
+ \label{eq:surface}
+\end{equation}
+Khi \(s=0\), hệ sai số thỏa \(\dot e=-\Lambda e\), suy giảm mũ nếu \(\Lambda\) xác định dương. SMC lớp biên dùng hàm bão hòa thay cho chuyển mạch dấu lý tưởng nhằm giảm rung chuyển mạch~\cite{smc}.
+
+\subsection{Luật mô-men và hiện thực C++}
+Luật điều khiển được chuẩn hóa trong không gian gia tốc:
+\begin{align}
+ a_c&=\ddot q_d-\Lambda\dot e-K_s s-K_r\sat(s/\phi),\\
+ \tau_{\mathrm{raw}}&=M_{AA}a_c+h_A-p_A,\label{eq:torque}\\
+ \tau_{\mathrm{cmd}}&=\clip(\tau_{\mathrm{raw}},\tau_{\min},\tau_{\max}).
+\end{align}
+Hàm \(\sat(x)=\max(-1,\min(1,x))\) tác động theo từng thành phần. \(\Lambda=16I\ \mathrm{s}^{-1}\), \(K_s=12I\ \mathrm{s}^{-1}\), \(K_r=8I\ \mathrm{rad/s^2}\) và \(\phi=0.04\ \mathrm{rad/s}\). Mô-men tương đương, reaching tuyến tính và switching được ghi riêng:
+\begin{align}
+ \tau_{\mathrm{eq}}&=M_{AA}(\ddot q_d-\Lambda\dot e)+h_A-p_A,\\
+ \tau_{\mathrm{lin}}&=-M_{AA}K_s s,\\
+ \tau_{\mathrm{sw}}&=-M_{AA}K_r\sat(s/\phi).
+\end{align}
+Giới hạn mô-men mỗi tay lần lượt là
+\[\tau_{\max}=(330,330,150,56,56,56)\ \mathrm{Nm}.\] Các actuator cánh tay được chuyển sang motor mô-men với gain đơn vị và bias PD bằng không; \code{ctrl} mang đơn vị Nm. Vì bù mô hình đã nằm trong~\eqref{eq:torque}, không cộng thêm lực bù trọng lực/Coriolis qua \code{qfrc_applied}. Gripper và spindle giữ actuator riêng.
+
+Tại mỗi bước 2 ms, chương trình cập nhật động lực học ở trạng thái hiện tại, dùng \code{mj_mulM} để tính các tích quán tính rồi giới hạn mô-men. Không dùng lực ràng buộc để triệt tiêu tương tác với vật. Đây là SMC có hỗ trợ mô hình, không phải một bộ điều khiển hoàn toàn không phụ thuộc mô hình.
+
+\subsection{Lập luận Lyapunov và phạm vi áp dụng}
+Nếu mô hình tương đương đúng và chưa bão hòa, thay luật điều khiển vào~\eqref{eq:dyn} cho
+\begin{equation}
+ \dot s=-K_s s-K_r\sat(s/\phi)+\delta,
+ \quad \delta=M_{AA}^{-1}d_A.
+\end{equation}
+Với \(V=\tfrac12s^Ts\), ta có
+\begin{equation}
+ \dot V=-s^TK_s s-\sum_iK_{r,i}s_i\sat(s_i/\phi_i)+s^T\delta.
+\end{equation}
+Giả sử \(|\delta_i|\le D_i<K_{r,i}\). Khi \(|s_i|>\phi_i\),
+\begin{equation}
+ s_i\dot s_i\le -K_{s,i}s_i^2-(K_{r,i}-D_i)|s_i|<0,
+\end{equation}
+nên thành phần tương ứng có xu hướng tiến về lớp biên. Trong lớp biên, động lực học tương ứng là bộ lọc tuyến tính ổn định, dẫn đến cận giới hạn
+\begin{align}
+ \limsup|s_i|&\le\frac{D_i}{K_{s,i}+K_{r,i}/\phi_i},\\
+ \limsup|e_i|&\le\frac{D_i}{\Lambda_i(K_{s,i}+K_{r,i}/\phi_i)}.
+\end{align}
+Lập luận trên có điều kiện: bài báo chưa xác định cận nhiễu \(D_i\) cho toàn bộ tiếp xúc. Lấy mẫu, clipping mô-men và thay đổi ràng buộc ren có thể làm thay đổi động lực học giả định. Vì vậy, sai số nhỏ quan sát được không được dùng như chứng minh ổn định toàn cục hoặc hội tụ hữu hạn chính xác về không.
+
+\section{Thiết lập thực nghiệm và chỉ số}
+\subsection{Nguồn dữ liệu và thủ tục đánh giá}
+Thực nghiệm chính dùng phiên
+\par\noindent{\small\ttfamily\RunID{}}.\par
+Dữ liệu có trạng thái nhiệm vụ thành công, đủ sáu bu-lông và dữ liệu thô còn lưu. Cấu hình gồm Ubuntu 22.04, ROS 2 Humble, MuJoCo 3.17.0, cuRoboV2 0.8.0, PyTorch 2.5.1+cu124 và GPU RTX 4050 Laptop. Hệ số tốc độ chuyển động là 2.0. Đây là một cấu hình thử thành công được chọn để phân tích, không phải một tập thử ngẫu nhiên độc lập đủ lớn để ước lượng xác suất thành công.
+
+Mỗi bước mô phỏng ghi tham chiếu, góc/vận tốc/gia tốc, các thành phần mô-men, mặt trượt, trạng thái action, pose vật, góc spindle và độ sâu lắp. Dữ liệu trạng thái đầy đủ được lưu riêng. Sự kiện điều phối chứa thời gian mô phỏng, ID bu-lông, trạng thái ổ và chủ sở hữu vùng. Số hàng và gia số thời gian của CSV được kiểm tra trước khi tính chỉ số.
+
+Chất lượng lắp được chấp nhận theo cấu hình tác vụ: độ sâu cách 20 mm không quá 1 mm, số vòng cách năm không quá 0.15 vòng, dư lượng~\eqref{eq:helix} không quá 0.4 mm, sai số pose cuối XY không quá 6 mm và Z không quá 4 mm. ID tại các sự kiện giao và nhận phải trùng theo đúng thứ tự sáu công việc.
+
+\subsection{Định nghĩa chỉ số}
+Sai số RMS tổng hợp trên \(N\) mẫu và \(m=12\) khớp được tính bởi
+\begin{equation}
+ \mathrm{RMSE}_q=\sqrt{\frac{1}{mN}\sum_{j=1}^{m}\sum_{k=1}^{N}
+ (q_j[k]-q_{d,j}[k])^2}.
+\end{equation}
+Sai số đỉnh là \(\max_{j,k}|e_j[k]|\). Hai chỉ số bao gồm cả lúc chuyển động và giữ tư thế; không diễn giải RMSE toàn phiên như RMSE riêng của các pha chuyển động.
+
+Thời gian hợp tác có chuyển động thực được xác định bằng
+\begin{equation}
+ T_{\cap}=T_s\sum_k\mathbf{1}\{A_L\land A_R\land
+ \norm{\dot q_L}>0.01\land|\dot\theta_R|>0.05\},
+ \label{eq:overlap}
+\end{equation}
+trong đó \(A_L,A_R\) chỉ action cánh tay đang chạy; hai ngưỡng có đơn vị rad/s. Chỉ số này loại thời gian chỉ nhận lệnh nhưng không chuyển động đáng kể. Nó không bằng mức tăng thông lượng hoặc số giây tiết kiệm so với một baseline khác.
+
+Sai số đặt cuối được tính từ tâm bu-lông: \(E_{xy}=\norm{x_{xy}-x_{xy}^*}\) và \(E_z=|z-z^*|\), với tâm mục tiêu sau lắp ở \(z^*=0.905\) m. Chỉ số này khác với tọa độ độ sâu của cơ cấu ren giảm bậc.
+
+\section{Kết quả và thảo luận}
+\subsection{Hoàn thành tác vụ và phối hợp theo vai trò}
+Bảng~\ref{tab:summary} tổng hợp thực nghiệm chính. Sáu bu-lông đều đi qua tay cấp rồi tay lắp với ID nhất quán; việc phát lại chuỗi sự kiện không phát hiện trùng quyền sở hữu ổ trung chuyển. Hình~\ref{fig:coordination} cho thấy các khoảng chuẩn bị vật kế tiếp chồng với thao tác vặn. Tổng thời gian thỏa điều kiện~\eqref{eq:overlap} đạt \Overlap{} s.
+
+\begin{table}[t]\centering
+\caption{Kết quả thực nghiệm chính.}\label{tab:summary}\small
+\begin{tabularx}{\columnwidth}{@{}Xr@{}}\toprule
+Chỉ số & Giá trị\\\midrule
+Bu-lông hoàn tất & 6/6\\
+Thời lượng ghi toàn phiên & \Duration{} s\\
+Số mẫu / tần số mô phỏng & \SampleCount{} / 500 Hz\\
+Thời gian chuyển động chồng nhau & \Overlap{} s\\
+RMSE 12 khớp & \(3.836\times10^{-5}\) rad\\
+Sai số khớp lớn nhất & \(2.714\times10^{-4}\) rad\\
+Sai số pose cuối lớn nhất XY / Z & \XYMax{} / \ZMax{} mm\\
+Cập nhật đồ thị trước đóng recorder & \LiveUpdates{}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\figwide{cooperation_compact.pdf}{Diễn tiến phối hợp trong phiên chính. Các khối đánh số ở hai hàng trên biểu diễn pha cấp vật và pha vặn của từng công việc. Khoảng trống gồm nhận vật, di chuyển, rút tay hoặc chờ. Đồ thị dưới cùng chỉ ghi mức 1 khi đo được đồng thời chuyển động tay cấp và quay spindle theo định nghĩa đã nêu.}{.94}{fig:coordination}
+
+Thời gian \Duration{} s bao gồm khởi tạo planner, các bước kiểm tra/lập quỹ đạo, kẹp/thả, giữ tư thế và đỗ tay, không chỉ tổng thời gian chuyển động. Với một tay lắp sáu chi tiết, thời gian này không thể so trực tiếp với chế độ cũ có hai tay cùng lắp ba cặp. Muốn đánh giá tăng tốc do pipeline cần chạy baseline cấp–lắp tuần tự với cùng vai trò, cùng quỹ đạo và cấu hình; baseline đó chưa có trong tập số liệu hiện tại.
+
+\subsection{Bám quỹ đạo và tín hiệu SMC}
+Hình~\ref{fig:tracking} cho thấy tham chiếu và góc đo gần trùng nhau ở thang rad. RMSE tổng hợp là \(3.836\times10^{-5}\) rad, tương đương khoảng \RMSEDeg{} độ. Sai số RMS tại từng thời điểm được vẽ riêng để tránh việc hai đường chồng nhau che mất sai lệch. Bảng~\ref{tab:joints} liệt kê sai số và mô-men lớn nhất của từng khớp.
+
+\figwide{tracking_compact.pdf}{Tín hiệu bám trong toàn phiên. Hai hàng trên là vị trí J1, J2 của từng tay; setpoint xanh nét đứt, actual đỏ. Hàng cuối là RMS tức thời trên sáu khớp mỗi tay, tính từ mẫu gốc 500 Hz. Các đồ thị đủ 12 khớp nằm ở Phụ lục.}{.96}{fig:tracking}
+
+\begin{table}[t]\centering\small
+\caption{Sai số bám và mô-men từng khớp. mrad = \(10^{-3}\) rad.}\label{tab:joints}
+\begin{tabular}{@{}ccrrr@{}}\toprule
+Tay & Khớp & RMS [mrad] & Đỉnh [mrad] & \(\max|\tau|\) [Nm]\\\midrule
+\JointRows
+\bottomrule\end{tabular}
+\end{table}
+
+Đẳng thức mặt trượt được kiểm tra từ các trường sai số nội bộ cùng thời điểm điều khiển; sai số bám được tính lại từ pose khớp. Tổng các thành phần mô-men được đối chiếu trực tiếp với~\eqref{eq:surface}–\eqref{eq:torque}; clipping được kiểm tra theo giới hạn actuator. Hình~\ref{fig:smc} minh họa J2, trong khi dữ liệu đủ các khớp được giữ trong hồ sơ bằng chứng. Sai số nhỏ là phù hợp với việc sử dụng mô hình động lực học và trạng thái đầy đủ từ simulator. Nó không tự chứng minh độ bền vững tương đương khi có nhiễu cảm biến, sai số mô hình hoặc trễ của phần cứng thật.
+
+\figwide{torque_surface_compact.pdf}{Ví dụ tín hiệu điều khiển tại J2 của hai tay: mô-men yêu cầu và mô-men áp dụng, cùng mặt trượt. Các đường mô-men gần trùng nhau khi không bị clipping. Không có mẫu bão hòa mô-men trong phiên này; toàn bộ mặt trượt của 12 khớp nằm trong lớp biên đã chọn. Đường xanh của mặt trượt là mục tiêu \(s=0\), không phải quỹ đạo góc đặt.}{.94}{fig:smc}
+
+\subsection{Độ sâu lắp và pose cuối}
+Bảng~\ref{tab:bolts} cho thấy cả sáu công việc đạt gần năm vòng và hành trình 20 mm. Các sai số pose cuối lớn nhất vẫn nằm dưới ngưỡng chấp nhận của tác vụ. Hình~\ref{fig:insertion} thể hiện độ sâu tăng lần lượt theo vai trò một tay lắp; dư lượng xoắn ốc nhỏ phù hợp với cơ chế ràng buộc đã xây dựng.
+
+\begin{table}[t]\centering\small
+\caption{Kết quả theo bu-lông. Các ID 1--6 theo thứ tự cấp.}\label{tab:bolts}
+\begin{tabular}{@{}crrrr@{}}\toprule
+ID & Số vòng & Sâu [mm] & \(E_{xy}\) [mm] & \(E_z\) [mm]\\\midrule
+\BoltRows
+\bottomrule\end{tabular}
+\end{table}
+
+\figwide{insertion_compact.pdf}{Độ sâu sáu bu-lông và dư lượng \(z_{\mathrm{ins}}-p\theta/(2\pi)\) từ dữ liệu gốc. Độ sâu là tọa độ cơ cấu ren giảm bậc, không đồng nhất với sai số tâm vật trong hệ thế giới. Dư lượng nhỏ xác nhận tính nhất quán của ràng buộc, chưa phải xác nhận độ chính xác mô hình ren thực.}{.94}{fig:insertion}
+
+\subsection{Đối chiếu SMC và PD trong benchmark riêng}
+Workspace còn lưu một benchmark điều khiển riêng dài 10 s, gồm tham chiếu giải tích dạng \(\sin^3\), sai số đầu 0.02 rad và xung mô-men nhiễu \(\pm2\) Nm trong khoảng 2.5--3.5 s. Hai controller dùng cùng tham chiếu, điều kiện đầu và giới hạn mô-men. Baseline là native PD với \(K_p=5000\), \(K_v=500\), cộng bù bias; native actuator giữ xử lý damping implicit của simulator.
+
+RMSE lưu của benchmark là 0.0077602 rad cho PD và 0.0013616 rad cho SMC. Các số liệu này thuộc kịch bản benchmark đã lưu, không thuộc phiên hợp tác chính. Chúng chỉ cho phép kết luận SMC có sai số RMS thấp hơn baseline PD cụ thể trong kịch bản đó; chưa chứng minh SMC tốt hơn một PD/CTC được chỉnh tối ưu, SMC khác, MPC hoặc LQR trên cùng nhiệm vụ lắp ráp.
+
+\subsection{Ghi dữ liệu và đồ thị trực tiếp}
+Recorder có \SampleCount{} hàng, gia số thời gian đều 2 ms; không phát hiện mẫu vật lý bị thiếu hoặc trùng trong hai CSV được kiểm tra. Bộ giám sát ghi nhận \LiveUpdates{} lần cập nhật khi recorder chưa đóng. Con số này xác nhận đồ thị được vẽ trong lúc mô phỏng chạy, nhưng không phải bằng chứng rằng mọi khung hình đạt chính xác 10 Hz. Mẫu điều khiển 500 Hz và lần vẽ đồ thị là hai tốc độ khác nhau; một khung đồ thị chứa nhiều mẫu điều khiển.
+
+\FloatBarrier
+\section{Giới hạn và hướng phát triển}
+Kết quả hiện tại có bốn giới hạn chính. Thứ nhất, chỉ phân tích một phiên hợp tác thành công với sáu công việc; 6/6 là số vật hoàn tất trong phiên, không phải ước lượng xác suất thành công qua nhiều lượt độc lập. Thứ hai, robot biết trực tiếp pose vật và trạng thái khớp từ simulator, chưa có nhận thức thị giác, sai số hiệu chuẩn hoặc nhiễu đo được mô hình hóa có hệ thống.
+
+Thứ ba, ngưỡng căn lỗ, khoảng hở và tiêu chí pose là thông số của mô hình thử, chưa phải dung sai lắp ráp công nghiệp. Mô hình ren không mô phỏng torque siết, ma sát từng vòng, kẹt ren hoặc biến dạng vật liệu. Thứ tư, SMC có lớp biên, giới hạn mô-men và lấy mẫu; lập luận Lyapunov không bao phủ mọi chuyển tiếp tiếp xúc hoặc mọi nhiễu có thể xuất hiện.
+
+Các bước tiếp theo gồm: lặp thử với nhiễu pose và tải được thiết kế; chạy baseline cùng vai trò để đo thông lượng và thời gian chờ; lượng hóa độ nhạy theo \(\Lambda,K_s,K_r,\phi\); kiểm tra ràng buộc thời gian và mô hình cảm biến; bổ sung cảm biến lực/mô-men và cơ chế điều khiển tương tác cho lắp ráp chính xác. Một tay giữ chi tiết trong khi tay kia vặn là một bài toán tiếp xúc hợp tác khác, cần thiết kế thêm, không được suy ra từ giao vật qua ổ gá hiện tại.
+
+\section{Khả năng tái tạo}
+Mã LaTeX, bảng sinh từ dữ liệu và các hình được giữ cùng thư mục \code{papers/dual_arm_assembly/}. Hồ sơ \code{evidence/} chứa báo cáo nhiệm vụ, metadata, sự kiện, chỉ số, các đồ thị đầy đủ và checksum nguồn. \code{analysis.json} lưu các kiểm tra phương trình SMC và chỉ số từng khớp; \code{prepare_figures.py} sinh các hình cô đọng cùng bảng từ CSV của phiên được chỉ định.
+
+Có thể tái biên dịch PDF từ các hình và bảng đã lưu, không cần chạy lại robot hoặc còn CSV nguồn. Việc tính lại chỉ số từ đầu cần đúng phiên CSV được chỉ định và khớp checksum; liên kết \code{latest} có thể thay đổi khi chạy mô phỏng mới. Chính sách dọn log của project có thể xóa phiên cũ, nên các hình và metadata trong báo cáo là bản lưu cố định, không phụ thuộc việc liên kết đó còn trỏ đúng phiên hay không.
+
+\section{Kết luận}
+Một trạm cấp–lắp hai UR10e đã được hiện thực bằng ROS 2, MuJoCo, cuRobo và SMC lớp biên. Phân vai kết hợp ổ trung chuyển một vật, quyền sở hữu vùng và action riêng cho từng tay tạo nên quan hệ hỗ trợ có phụ thuộc vật, đồng thời chồng công đoạn cấp với vặn. Phiên phân tích hoàn tất sáu bu-lông, đạt \Overlap{} s chuyển động hợp tác chồng nhau và sai số bám RMS \(3.836\times10^{-5}\) rad. Đây là bằng chứng khả thi ở mức mô phỏng và tích hợp phần mềm, làm cơ sở cho các thực nghiệm nhiễu, điều khiển tương tác và so sánh cùng điều kiện trong nghiên cứu tiếp theo.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{ros2} S. Macenski, T. Foote, B. Gerkey, C. Lalancette và W. Woodall, ``Robot Operating System 2: Design, architecture, and uses in the wild,'' \emph{Science Robotics}, tập 7, số 66, 2022. \href{https://doi.org/10.1126/scirobotics.abm6074}{doi:10.1126/scirobotics.abm6074}.
+\bibitem{mujoco} E. Todorov, T. Erez và Y. Tassa, ``MuJoCo: A physics engine for model-based control,'' \emph{IEEE/RSJ IROS}, tr. 5026--5033, 2012. \href{https://doi.org/10.1109/IROS.2012.6386109}{doi:10.1109/IROS.2012.6386109}.
+\bibitem{curobo} B. Sundaralingam và cộng sự, ``cuRobo: Parallelized Collision-Free Minimum-Jerk Robot Motion Generation,'' báo cáo kỹ thuật, 2023. \href{https://arxiv.org/abs/2310.17274}{arXiv:2310.17274}.
+\bibitem{curobov2} B. Sundaralingam, A. Murali và S. Birchfield, ``cuRoboV2: Dynamics-Aware Motion Generation with Depth-Fused Distance Fields for High-DoF Robots,'' báo cáo kỹ thuật, 2026. \href{https://arxiv.org/abs/2603.05493}{arXiv:2603.05493}.
+\bibitem{mujoco-docs} MuJoCo, ``Computation,'' tài liệu chính thức. \url{https://mujoco.readthedocs.io/en/stable/computation/index.html}. Truy cập ngày 30/10/2026.
+\bibitem{smc} MathWorks, ``Sliding Mode Control: Reaching law and boundary layer,'' tài liệu chính thức. \url{https://www.mathworks.com/help/slcontrol/ug/design-sliding-mode-control-reaching-law.html}. Truy cập ngày 30/10/2026.
+\end{thebibliography}
+
+\clearpage\onecolumn\appendix
+\section{Tín hiệu điều khiển đầy đủ của phiên thực nghiệm}
+Các hình phụ lục dùng toàn bộ dữ liệu theo thời gian mô phỏng. Mô-men yêu cầu là đầu ra trước clipping của luật SMC; mô-men áp dụng là tín hiệu thực được giới hạn đưa vào actuator. Phần bù mô hình được trình bày để phân biệt với hai thành phần reaching. Nền trắng và quy ước xanh cho tham chiếu/yêu cầu, đỏ cho actual/áp dụng được giữ thống nhất.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=.73\textheight,keepaspectratio]{appendix_left_control.pdf}
+\caption{Vị trí và mô-men sáu khớp tay trái (tay cấp) trong toàn phiên chính. Tín hiệu giữ tư thế cũng được ghi.}
+\end{figure}
+\clearpage
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth,height=.90\textheight,keepaspectratio]{appendix_right_control.pdf}
+\caption{Vị trí và mô-men sáu khớp tay phải (tay lắp) trong toàn phiên chính. Spindle có actuator riêng nên các tín hiệu này chỉ là sáu khớp cánh tay.}
+\end{figure}
+\clearpage
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth,height=.89\textheight,keepaspectratio]{appendix_smc.pdf}
+\caption{Mặt trượt \(s\) của cả 12 khớp trong toàn phiên. Giá trị mục tiêu bằng không; lớp biên của controller là \(\pm0.04\) rad/s, có thể lớn hơn phạm vi trục tung ở các tín hiệu nhỏ. Các đường gần không phản ánh cấu hình mô phỏng có bù mô hình và trạng thái đầy đủ.}
+\end{figure}
+\end{document}

@@ -1,0 +1,153 @@
+{
+  "source_run": "20261030_160519_654863205",
+  "source_directory": "/home/dinhsieu/dual_manipulator/reports/assembly/20261030_160519_654863205",
+  "samples": 122276,
+  "joints": [
+    {
+      "arm": "left",
+      "joint": 1,
+      "rmse_rad": 1.877962228250257e-05,
+      "peak_rad": 0.0002091590000000143,
+      "peak_torque_Nm": 33.47226401,
+      "saturation_samples": 0,
+      "boundary_percent": 100.0,
+      "logged_error_vs_pose_max_rad": 1.3044703569999999e-08
+    },
+    {
+      "arm": "left",
+      "joint": 2,
+      "rmse_rad": 3.137612039198693e-05,
+      "peak_rad": 0.0002131029999996592,
+      "peak_torque_Nm": 102.5716939,
+      "saturation_samples": 0,
+      "boundary_percent": 100.0,
+      "logged_error_vs_pose_max_rad": 1.7735852797843362e-09
+    },
+    {
+      "arm": "left",
+      "joint": 3,
+      "rmse_rad": 2.1456577302377444e-05,
+      "peak_rad": 0.00017191600000021623,
+      "peak_torque_Nm": 54.21564808,
+      "saturation_samples": 0,
+      "boundary_percent": 100.0,
+      "logged_error_vs_pose_max_rad": 6.5975758267416484e-09
+    },
+    {
+      "arm": "left",
+      "joint": 4,
+      "rmse_rad": 4.2395780171492266e-05,
+      "peak_rad": 0.00018809900000027469,
+      "peak_torque_Nm": 5.45824188,
+      "saturation_samples": 0,
+      "boundary_percent": 100.0,
+      "logged_error_vs_pose_max_rad": 7.8343349179037e-09
+    },
+    {
+      "arm": "left",
+      "joint": 5,
+      "rmse_rad": 5.644591989604032e-06,
+      "peak_rad": 0.00010887699999995171,
+      "peak_torque_Nm": 1.021675163,
+      "saturation_samples": 0,
+      "boundary_percent": 100.0,
+      "logged_error_vs_pose_max_rad": 9.964599528371448e-10
+    },
+    {
+      "arm": "left",
+      "joint": 6,
+      "rmse_rad": 1.64011124070198e-05,
+      "peak_rad": 0.00018120060000004212,
+      "peak_torque_Nm": 1.89773282,
+      "saturation_samples": 0,
+      "boundary_percent": 100.0,
+      "logged_error_vs_pose_max_rad": 1.1528373099999994e-08
+    },
+    {
+      "arm": "right",
+      "joint": 1,
+      "rmse_rad": 2.173588071279139e-05,
+      "peak_rad": 0.00021809240000003616,
+      "peak_torque_Nm": 56.0681861,
+      "saturation_samples": 0,
+      "boundary_percent": 100.0,
+      "logged_error_vs_pose_max_rad": 8.491887139999996e-09
+    },
+    {
+      "arm": "right",
+      "joint": 2,
+      "rmse_rad": 3.148297151057145e-05,
+      "peak_rad": 0.00019268000000005614,
+      "peak_torque_Nm": 136.3885993,
+      "saturation_samples": 0,
+      "boundary_percent": 100.0,
+      "logged_error_vs_pose_max_rad": 1.0083464698742268e-08
+    },
+    {
+      "arm": "right",
+      "joint": 3,
+      "rmse_rad": 3.1232405041317904e-05,
+      "peak_rad": 0.00021117500000000788,
+      "peak_torque_Nm": 52.74532408,
+      "saturation_samples": 0,
+      "boundary_percent": 100.0,
+      "logged_error_vs_pose_max_rad": 8.55230060435974e-09
+    },
+    {
+      "arm": "right",
+      "joint": 4,
+      "rmse_rad": 8.146376298878933e-05,
+      "peak_rad": 0.00027142199999996564,
+      "peak_torque_Nm": 5.815570057,
+      "saturation_samples": 0,
+      "boundary_percent": 100.0,
+      "logged_error_vs_pose_max_rad": 1.6394809936867757e-09
+    },
+    {
+      "arm": "right",
+      "joint": 5,
+      "rmse_rad": 5.8675372246284486e-05,
+      "peak_rad": 0.00018176100000011353,
+      "peak_torque_Nm": 1.280775458,
+      "saturation_samples": 0,
+      "boundary_percent": 100.0,
+      "logged_error_vs_pose_max_rad": 9.918860842169356e-10
+    },
+    {
+      "arm": "right",
+      "joint": 6,
+      "rmse_rad": 3.5211944062689154e-05,
+      "peak_rad": 0.0001824396999999811,
+      "peak_torque_Nm": 2.132749393,
+      "saturation_samples": 0,
+      "boundary_percent": 100.0,
+      "logged_error_vs_pose_max_rad": 7.774766959999984e-09
+    }
+  ],
+  "main_metrics": {
+    "source_run": "20261030_160519_654863205",
+    "success": true,
+    "completed_jobs": 6,
+    "handoff_identity_and_exclusion_verified": true,
+    "rows": 122276,
+    "sample_rate_hz": 500.0,
+    "simulation_duration_s": 244.55,
+    "feeder_moving_while_installer_spinning_s": 46.71,
+    "overlap_thresholds": {
+      "left_joint_speed_norm_rad_s": 0.01,
+      "right_spindle_speed_rad_s": 0.05,
+      "requires_both_arm_actions": true
+    },
+    "joint_rmse_rad": 3.835567543846874e-05,
+    "joint_peak_error_rad": 0.00027142199999996564,
+    "max_final_xy_error_m": 0.0008003406765675003,
+    "max_final_z_error_m": 0.000922661317041662,
+    "live_updates_before_recording_closed": 1782
+  },
+  "thread_limitations": "analytic helical equality; not resolved thread flank contacts",
+  "torque_saturated_samples_total": 0,
+  "minimum_within_boundary_percent": 100.0,
+  "task_interval_s": 241.084000001,
+  "scene_frame_time_s": 48.862,
+  "scene_frame_source": "original raw_state.csv qpos/qvel, no new physics rollout"
+}

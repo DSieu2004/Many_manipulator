@@ -1,0 +1,289 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="Quad UR10e conveyor sorting cell">
+  <compiler angle="radian" autolimits="true" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <statistic center="0 0 1" extent="3.4" />
+  <visual>
+    <headlight diffuse="0.25 0.25 0.25" ambient="0.35 0.35 0.35" specular="0.12 0.12 0.12" />
+    <rgba haze="1 1 1 1" />
+    <global azimuth="120" elevation="-35" offwidth="1440" offheight="1000" />
+    <quality shadowsize="4096" />
+  </visual>
+  <asset>
+    <model name="arm" file="ur10e_with_gripper.xml" />
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="1 1 1" rgb2="1 1 1" width="512" height="3072" />
+    <texture name="floor_grid" type="2d" builtin="checker" rgb1="0.09 0.21 0.33" rgb2="0.18 0.33 0.47" mark="edge" markrgb="0.44 0.60 0.72" width="512" height="512" />
+    <material name="floor_mat" texture="floor_grid" texuniform="true" texrepeat="2 2" reflectance="0.18" />
+    <material name="table_mat" rgba="0.32 0.43 0.54 1" specular="0.3" shininess="0.3" />
+    <material name="steel" rgba="0.10 0.17 0.24 1" specular="0.5" />
+    <material name="belt_mat" rgba=".12 .12 .13 1" specular="0.1" />
+    <material name="frame_mat" rgba=".55 .58 .62 1" specular="0.4" />
+  </asset>
+  <worldbody>
+    <light name="sun" type="directional" pos="0 -2 4" dir="-0.4 0.5 -1" ambient="0.12 0.12 0.12" diffuse="0.65 0.65 0.65" specular="0.15 0.15 0.15" />
+    <light name="sky_fill" type="directional" pos="0 2 3" dir="0.5 -0.4 -1" ambient="0.05 0.05 0.05" diffuse="0.25 0.25 0.25" specular="0 0 0" castshadow="false" />
+    <geom name="floor" type="plane" size="0 0 0.1" material="floor_mat" />
+    <body name="conveyor">
+      <geom type="box" pos="0 0 0.735" size="1.6 0.23 0.04" material="frame_mat" />
+      <geom type="cylinder" pos="-1.6 0 0.75" size="0.05 0.21" euler="1.5708 0 0" material="frame_mat" contype="0" conaffinity="0" />
+      <geom type="cylinder" pos="1.6 0 0.75" size="0.05 0.21" euler="1.5708 0 0" material="frame_mat" contype="0" conaffinity="0" />
+      <geom type="box" pos="0 -0.215 0.815" size="1.6 0.008 0.015" material="frame_mat" />
+      <geom type="box" pos="-1.5 -0.2 0.3475" size="0.03 0.03 0.3475" material="steel" />
+      <geom type="box" pos="0 -0.2 0.3475" size="0.03 0.03 0.3475" material="steel" />
+      <geom type="box" pos="1.5 -0.2 0.3475" size="0.03 0.03 0.3475" material="steel" />
+      <geom type="box" pos="0 0.215 0.815" size="1.6 0.008 0.015" material="frame_mat" />
+      <geom type="box" pos="-1.5 0.2 0.3475" size="0.03 0.03 0.3475" material="steel" />
+      <geom type="box" pos="0 0.2 0.3475" size="0.03 0.03 0.3475" material="steel" />
+      <geom type="box" pos="1.5 0.2 0.3475" size="0.03 0.03 0.3475" material="steel" />
+    </body>
+    <body name="belt">
+      <joint name="belt_slide" type="slide" axis="1 0 0" armature="50" damping="0" />
+      <geom name="belt" type="box" pos="-0.05 0 0.79" size="1.65 0.2 0.01" material="belt_mat" friction="1.0 .01 .001" mass="5" />
+      <geom type="box" pos="-1.65 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-1.55 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-1.45 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-1.35 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-1.25 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-1.15 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-1.05 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-0.95 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-0.85 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-0.75 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-0.65 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-0.55 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-0.45 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-0.35 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-0.25 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-0.15 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="-0.05 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="0.05 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="0.15 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="0.25 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="0.35 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="0.45 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="0.55 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="0.65 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="0.75 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="0.85 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="0.95 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="1.05 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="1.15 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="1.25 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="1.35 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="1.45 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+      <geom type="box" pos="1.55 0 0.8004" size="0.006 0.188 0.0004" rgba=".32 .32 .34 1" contype="0" conaffinity="0" mass="0.001" />
+    </body>
+    <site name="belt_infeed" pos="-1.6 0 0.8" size="0.01" rgba=".1 .8 .3 .6" />
+    <site name="belt_outfeed" pos="1.6 0 0.8" size="0.01" rgba=".9 .2 .1 .6" />
+    <site name="belt_spawn" pos="-1.45 0 0.8" size="0.01" rgba=".1 .5 .9 .6" />
+    <body name="pedestal_a">
+      <geom type="box" pos="-0.7 0.62 0.43" size="0.12 0.12 0.43" material="steel" />
+    </body>
+    <body name="a_mount" pos="-0.7 0.62 0.86" quat="0.707107 0 0 0.707107">
+      <attach model="arm" body="base" prefix="a_" />
+    </body>
+    <body name="pedestal_b">
+      <geom type="box" pos="0.7 0.62 0.43" size="0.12 0.12 0.43" material="steel" />
+    </body>
+    <body name="b_mount" pos="0.7 0.62 0.86" quat="0.707107 0 0 0.707107">
+      <attach model="arm" body="base" prefix="b_" />
+    </body>
+    <body name="pedestal_c">
+      <geom type="box" pos="-0.7 -0.62 0.43" size="0.12 0.12 0.43" material="steel" />
+    </body>
+    <body name="c_mount" pos="-0.7 -0.62 0.86" quat="0.707107 0 0 -0.707107">
+      <attach model="arm" body="base" prefix="c_" />
+    </body>
+    <body name="pedestal_d">
+      <geom type="box" pos="0.7 -0.62 0.43" size="0.12 0.12 0.43" material="steel" />
+    </body>
+    <body name="d_mount" pos="0.7 -0.62 0.86" quat="0.707107 0 0 -0.707107">
+      <attach model="arm" body="base" prefix="d_" />
+    </body>
+    <body name="bin_stand_back">
+      <geom type="box" pos="0 0.62 0.355" size="0.36 0.13 0.355" material="steel" />
+    </body>
+    <body name="bin_back_red" pos="-0.255 0.62 0">
+      <geom type="box" pos="0 0 0.715" size="0.075 0.11 0.005" rgba=".25 .27 .30 1" />
+      <geom type="box" pos="0.075 0 0.785" size="0.008 0.11 0.075" rgba=".85 .16 .12 1" />
+      <geom type="box" pos="-0.075 0 0.785" size="0.008 0.11 0.075" rgba=".85 .16 .12 1" />
+      <geom type="box" pos="0 0.11 0.785" size="0.075 0.008 0.075" rgba=".85 .16 .12 1" />
+      <geom type="box" pos="0 -0.11 0.785" size="0.075 0.008 0.075" rgba=".85 .16 .12 1" />
+      <site name="bin_back_red_drop" pos="0 0 0.96" size="0.01" rgba=".85 .16 .12  .4" />
+    </body>
+    <body name="bin_back_blue" pos="-0.085 0.62 0">
+      <geom type="box" pos="0 0 0.715" size="0.075 0.11 0.005" rgba=".25 .27 .30 1" />
+      <geom type="box" pos="0.075 0 0.785" size="0.008 0.11 0.075" rgba=".12 .38 .85 1" />
+      <geom type="box" pos="-0.075 0 0.785" size="0.008 0.11 0.075" rgba=".12 .38 .85 1" />
+      <geom type="box" pos="0 0.11 0.785" size="0.075 0.008 0.075" rgba=".12 .38 .85 1" />
+      <geom type="box" pos="0 -0.11 0.785" size="0.075 0.008 0.075" rgba=".12 .38 .85 1" />
+      <site name="bin_back_blue_drop" pos="0 0 0.96" size="0.01" rgba=".12 .38 .85  .4" />
+    </body>
+    <body name="bin_back_green" pos="0.085 0.62 0">
+      <geom type="box" pos="0 0 0.715" size="0.075 0.11 0.005" rgba=".25 .27 .30 1" />
+      <geom type="box" pos="0.075 0 0.785" size="0.008 0.11 0.075" rgba=".15 .65 .25 1" />
+      <geom type="box" pos="-0.075 0 0.785" size="0.008 0.11 0.075" rgba=".15 .65 .25 1" />
+      <geom type="box" pos="0 0.11 0.785" size="0.075 0.008 0.075" rgba=".15 .65 .25 1" />
+      <geom type="box" pos="0 -0.11 0.785" size="0.075 0.008 0.075" rgba=".15 .65 .25 1" />
+      <site name="bin_back_green_drop" pos="0 0 0.96" size="0.01" rgba=".15 .65 .25  .4" />
+    </body>
+    <body name="bin_back_yellow" pos="0.255 0.62 0">
+      <geom type="box" pos="0 0 0.715" size="0.075 0.11 0.005" rgba=".25 .27 .30 1" />
+      <geom type="box" pos="0.075 0 0.785" size="0.008 0.11 0.075" rgba=".95 .80 .10 1" />
+      <geom type="box" pos="-0.075 0 0.785" size="0.008 0.11 0.075" rgba=".95 .80 .10 1" />
+      <geom type="box" pos="0 0.11 0.785" size="0.075 0.008 0.075" rgba=".95 .80 .10 1" />
+      <geom type="box" pos="0 -0.11 0.785" size="0.075 0.008 0.075" rgba=".95 .80 .10 1" />
+      <site name="bin_back_yellow_drop" pos="0 0 0.96" size="0.01" rgba=".95 .80 .10  .4" />
+    </body>
+    <body name="bin_stand_front">
+      <geom type="box" pos="0 -0.62 0.355" size="0.36 0.13 0.355" material="steel" />
+    </body>
+    <body name="bin_front_red" pos="-0.255 -0.62 0">
+      <geom type="box" pos="0 0 0.715" size="0.075 0.11 0.005" rgba=".25 .27 .30 1" />
+      <geom type="box" pos="0.075 0 0.785" size="0.008 0.11 0.075" rgba=".85 .16 .12 1" />
+      <geom type="box" pos="-0.075 0 0.785" size="0.008 0.11 0.075" rgba=".85 .16 .12 1" />
+      <geom type="box" pos="0 0.11 0.785" size="0.075 0.008 0.075" rgba=".85 .16 .12 1" />
+      <geom type="box" pos="0 -0.11 0.785" size="0.075 0.008 0.075" rgba=".85 .16 .12 1" />
+      <site name="bin_front_red_drop" pos="0 0 0.96" size="0.01" rgba=".85 .16 .12  .4" />
+    </body>
+    <body name="bin_front_blue" pos="-0.085 -0.62 0">
+      <geom type="box" pos="0 0 0.715" size="0.075 0.11 0.005" rgba=".25 .27 .30 1" />
+      <geom type="box" pos="0.075 0 0.785" size="0.008 0.11 0.075" rgba=".12 .38 .85 1" />
+      <geom type="box" pos="-0.075 0 0.785" size="0.008 0.11 0.075" rgba=".12 .38 .85 1" />
+      <geom type="box" pos="0 0.11 0.785" size="0.075 0.008 0.075" rgba=".12 .38 .85 1" />
+      <geom type="box" pos="0 -0.11 0.785" size="0.075 0.008 0.075" rgba=".12 .38 .85 1" />
+      <site name="bin_front_blue_drop" pos="0 0 0.96" size="0.01" rgba=".12 .38 .85  .4" />
+    </body>
+    <body name="bin_front_green" pos="0.085 -0.62 0">
+      <geom type="box" pos="0 0 0.715" size="0.075 0.11 0.005" rgba=".25 .27 .30 1" />
+      <geom type="box" pos="0.075 0 0.785" size="0.008 0.11 0.075" rgba=".15 .65 .25 1" />
+      <geom type="box" pos="-0.075 0 0.785" size="0.008 0.11 0.075" rgba=".15 .65 .25 1" />
+      <geom type="box" pos="0 0.11 0.785" size="0.075 0.008 0.075" rgba=".15 .65 .25 1" />
+      <geom type="box" pos="0 -0.11 0.785" size="0.075 0.008 0.075" rgba=".15 .65 .25 1" />
+      <site name="bin_front_green_drop" pos="0 0 0.96" size="0.01" rgba=".15 .65 .25  .4" />
+    </body>
+    <body name="bin_front_yellow" pos="0.255 -0.62 0">
+      <geom type="box" pos="0 0 0.715" size="0.075 0.11 0.005" rgba=".25 .27 .30 1" />
+      <geom type="box" pos="0.075 0 0.785" size="0.008 0.11 0.075" rgba=".95 .80 .10 1" />
+      <geom type="box" pos="-0.075 0 0.785" size="0.008 0.11 0.075" rgba=".95 .80 .10 1" />
+      <geom type="box" pos="0 0.11 0.785" size="0.075 0.008 0.075" rgba=".95 .80 .10 1" />
+      <geom type="box" pos="0 -0.11 0.785" size="0.075 0.008 0.075" rgba=".95 .80 .10 1" />
+      <site name="bin_front_yellow_drop" pos="0 0 0.96" size="0.01" rgba=".95 .80 .10  .4" />
+    </body>
+    <body name="bin_reject" pos="1.72 0 0">
+      <geom type="box" pos="0 0 0.15" size="0.16 0.26 0.15" material="steel" />
+      <geom type="box" pos="0.15 0 0.5" size="0.01 0.25 0.2" rgba=".55 .12 .10 1" />
+      <geom type="box" pos="-0.15 0 0.5" size="0.01 0.25 0.2" rgba=".55 .12 .10 1" />
+      <geom type="box" pos="0 0.25 0.5" size="0.15 0.01 0.2" rgba=".55 .12 .10 1" />
+      <geom type="box" pos="0 -0.25 0.5" size="0.15 0.01 0.2" rgba=".55 .12 .10 1" />
+    </body>
+    <body name="item_shelf">
+      <geom type="box" pos="-2.3 0 0.225" size="0.25 0.36 0.225" material="frame_mat" />
+    </body>
+    <body name="item_01_red_box" pos="-2.465 -0.275 0.4785">
+      <freejoint name="item_01_red_box_free" />
+      <geom type="box" size="0.028 0.028 0.028" mass="0.15" rgba=".85 .16 .12 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_02_blue_box" pos="-2.465 -0.165 0.4785">
+      <freejoint name="item_02_blue_box_free" />
+      <geom type="box" size="0.028 0.028 0.028" mass="0.15" rgba=".12 .38 .85 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_03_green_box" pos="-2.465 -0.055 0.4785">
+      <freejoint name="item_03_green_box_free" />
+      <geom type="box" size="0.028 0.028 0.028" mass="0.15" rgba=".15 .65 .25 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_04_yellow_box" pos="-2.465 0.055 0.4785">
+      <freejoint name="item_04_yellow_box_free" />
+      <geom type="box" size="0.028 0.028 0.028" mass="0.15" rgba=".95 .80 .10 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_05_red_cylinder" pos="-2.465 0.165 0.4805">
+      <freejoint name="item_05_red_cylinder_free" />
+      <geom type="cylinder" size="0.028 0.03" mass="0.15" rgba=".85 .16 .12 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_06_blue_cylinder" pos="-2.465 0.275 0.4805">
+      <freejoint name="item_06_blue_cylinder_free" />
+      <geom type="cylinder" size="0.028 0.03" mass="0.15" rgba=".12 .38 .85 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_07_green_cylinder" pos="-2.355 -0.275 0.4805">
+      <freejoint name="item_07_green_cylinder_free" />
+      <geom type="cylinder" size="0.028 0.03" mass="0.15" rgba=".15 .65 .25 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_08_yellow_cylinder" pos="-2.355 -0.165 0.4805">
+      <freejoint name="item_08_yellow_cylinder_free" />
+      <geom type="cylinder" size="0.028 0.03" mass="0.15" rgba=".95 .80 .10 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_09_red_sphere" pos="-2.355 -0.055 0.4805">
+      <freejoint name="item_09_red_sphere_free" />
+      <geom type="sphere" size="0.03" mass="0.15" rgba=".85 .16 .12 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_10_blue_sphere" pos="-2.355 0.055 0.4805">
+      <freejoint name="item_10_blue_sphere_free" />
+      <geom type="sphere" size="0.03" mass="0.15" rgba=".12 .38 .85 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_11_green_sphere" pos="-2.355 0.165 0.4805">
+      <freejoint name="item_11_green_sphere_free" />
+      <geom type="sphere" size="0.03" mass="0.15" rgba=".15 .65 .25 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_12_yellow_sphere" pos="-2.355 0.275 0.4805">
+      <freejoint name="item_12_yellow_sphere_free" />
+      <geom type="sphere" size="0.03" mass="0.15" rgba=".95 .80 .10 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_13_red_box" pos="-2.245 -0.275 0.4785">
+      <freejoint name="item_13_red_box_free" />
+      <geom type="box" size="0.028 0.028 0.028" mass="0.15" rgba=".85 .16 .12 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_14_blue_box" pos="-2.245 -0.165 0.4785">
+      <freejoint name="item_14_blue_box_free" />
+      <geom type="box" size="0.028 0.028 0.028" mass="0.15" rgba=".12 .38 .85 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_15_green_box" pos="-2.245 -0.055 0.4785">
+      <freejoint name="item_15_green_box_free" />
+      <geom type="box" size="0.028 0.028 0.028" mass="0.15" rgba=".15 .65 .25 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_16_yellow_box" pos="-2.245 0.055 0.4785">
+      <freejoint name="item_16_yellow_box_free" />
+      <geom type="box" size="0.028 0.028 0.028" mass="0.15" rgba=".95 .80 .10 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_17_red_cylinder" pos="-2.245 0.165 0.4805">
+      <freejoint name="item_17_red_cylinder_free" />
+      <geom type="cylinder" size="0.028 0.03" mass="0.15" rgba=".85 .16 .12 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_18_blue_cylinder" pos="-2.245 0.275 0.4805">
+      <freejoint name="item_18_blue_cylinder_free" />
+      <geom type="cylinder" size="0.028 0.03" mass="0.15" rgba=".12 .38 .85 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_19_green_cylinder" pos="-2.135 -0.275 0.4805">
+      <freejoint name="item_19_green_cylinder_free" />
+      <geom type="cylinder" size="0.028 0.03" mass="0.15" rgba=".15 .65 .25 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_20_yellow_cylinder" pos="-2.135 -0.165 0.4805">
+      <freejoint name="item_20_yellow_cylinder_free" />
+      <geom type="cylinder" size="0.028 0.03" mass="0.15" rgba=".95 .80 .10 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_21_red_sphere" pos="-2.135 -0.055 0.4805">
+      <freejoint name="item_21_red_sphere_free" />
+      <geom type="sphere" size="0.03" mass="0.15" rgba=".85 .16 .12 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_22_blue_sphere" pos="-2.135 0.055 0.4805">
+      <freejoint name="item_22_blue_sphere_free" />
+      <geom type="sphere" size="0.03" mass="0.15" rgba=".12 .38 .85 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_23_green_sphere" pos="-2.135 0.165 0.4805">
+      <freejoint name="item_23_green_sphere_free" />
+      <geom type="sphere" size="0.03" mass="0.15" rgba=".15 .65 .25 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <body name="item_24_yellow_sphere" pos="-2.135 0.275 0.4805">
+      <freejoint name="item_24_yellow_sphere_free" />
+      <geom type="sphere" size="0.03" mass="0.15" rgba=".95 .80 .10 1" friction="1.0 .01 .001" condim="4" />
+    </body>
+    <camera name="overview" pos="2.6 -3.0 2.6" xyaxes="0.76 0.65 0 -0.32 0.38 0.87" />
+    <camera name="top" pos="0 0 4.2" xyaxes="1 0 0 0 1 0" />
+  </worldbody>
+  <custom>
+    <numeric name="belt_period_m" data="0.1" />
+    <numeric name="belt_top_m" data="0.8" />
+    <numeric name="belt_x_min_m" data="-1.6" />
+    <numeric name="belt_x_max_m" data="1.6" />
+    <numeric name="belt_half_width_m" data="0.2" />
+  </custom>
+</mujoco>

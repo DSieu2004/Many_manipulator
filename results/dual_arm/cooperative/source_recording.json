@@ -1,0 +1,8 @@
+{
+  "source": "/home/dinhsieu/dual_manipulator/reports/assembly/20261030_155658_338790799",
+  "sha256": {
+    "control_signals.csv": "f9e7b43c990dcb6adb807efc8b9cc8eab96f89d4980d47ff4bdb7c438ddd87ce",
+    "raw_state.csv": "4bffb98e6cfc740f594b0038217424d566967ff913046d9bb66114c99ef6645f",
+    "cooperation_events.jsonl": "150c57a260dffbfb963dff2a51771ebc9f4319e77428674091f9cbb8222d497a"
+  }
+}

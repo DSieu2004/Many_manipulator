@@ -1,0 +1,31 @@
+{
+ "version": "2.0.0",
+ "tasks": [
+  {
+   "label": "Build ROS 2 workspace",
+   "type": "shell",
+   "command": "${workspaceFolder}/scripts/build.sh",
+   "isBackground": false,
+   "problemMatcher": [
+    "$gcc"
+   ],
+   "group": "build"
+  },
+  {
+   "label": "Build paper: dual-arm assembly (vi)",
+   "type": "shell",
+   "command": "${workspaceFolder}/papers/dual_arm_assembly/build.sh",
+   "isBackground": false,
+   "problemMatcher": [],
+   "group": "build"
+  },
+  {
+   "label": "Build paper: quad-arm conveyor (vi + en)",
+   "type": "shell",
+   "command": "${workspaceFolder}/papers/quad_arm_conveyor/build.sh",
+   "isBackground": false,
+   "problemMatcher": [],
+   "group": "build"
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+  "controller": "boundary_layer_model_assisted_smc",
+  "rows": 62367,
+  "sampling_hz": 500.0,
+  "gains": {
+    "lambda": 16,
+    "ks": 12,
+    "kr": 8,
+    "phi": 0.04
+  },
+  "joints": {
+    "left_j1": {
+      "rmse_rad": 3.008854820218309e-05,
+      "motion_rmse_rad": 3.532892911935852e-05,
+      "max_abs_error_rad": 0.00020886907300000012,
+      "max_abs_s_rad_s": 0.002590259644,
+      "within_boundary_percent": 100.0,
+      "torque_saturation_percent": 0.0,
+      "max_abs_torque_Nm": 26.83021723
+    },
+    "left_j2": {
+      "rmse_rad": 2.673062113441185e-05,
+      "motion_rmse_rad": 2.8713122664360834e-05,
+      "max_abs_error_rad": 0.00018558799999990327,
+      "max_abs_s_rad_s": 0.01117918344,
+      "within_boundary_percent": 100.0,
+      "torque_saturation_percent": 0.0,
+      "max_abs_torque_Nm": 78.41275293
+    },
+    "left_j3": {
+      "rmse_rad": 2.6287034474004215e-05,
+      "motion_rmse_rad": 2.71329999541497e-05,
+      "max_abs_error_rad": 0.0001530199999999482,
+      "max_abs_s_rad_s": 0.007774409587,
+      "within_boundary_percent": 100.0,
+      "torque_saturation_percent": 0.0,
+      "max_abs_torque_Nm": 48.64892942
+    },
+    "left_j4": {
+      "rmse_rad": 9.315233749633998e-05,
+      "motion_rmse_rad": 0.00010395479752722463,
+      "max_abs_error_rad": 0.0002791540000002257,
+      "max_abs_s_rad_s": 0.01622152941,
+      "within_boundary_percent": 100.0,
+      "torque_saturation_percent": 0.0,
+      "max_abs_torque_Nm": 5.788349379
+    },
+    "left_j5": {
+      "rmse_rad": 7.780962414841358e-05,
+      "motion_rmse_rad": 9.128351361983767e-05,
+      "max_abs_error_rad": 0.00025874899999989154,
+      "max_abs_s_rad_s": 0.01165424782,
+      "within_boundary_percent": 100.0,
+      "torque_saturation_percent": 0.0,
+      "max_abs_torque_Nm": 0.7704986965
+    },
+    "left_j6": {
+      "rmse_rad": 3.92949529323255e-05,
+      "motion_rmse_rad": 4.615499490269824e-05,
+      "max_abs_error_rad": 0.0001830936909999999,
+      "max_abs_s_rad_s": 0.002974569382,
+      "within_boundary_percent": 100.0,
+      "torque_saturation_percent": 0.0,
+      "max_abs_torque_Nm": 2.204492079
+    },
+    "right_j1": {
+      "rmse_rad": 2.4714812841835857e-05,
+      "motion_rmse_rad": 2.9012021181190343e-05,
+      "max_abs_error_rad": 0.00021070700000003217,
+      "max_abs_s_rad_s": 0.002590181076,
+      "within_boundary_percent": 100.0,
+      "torque_saturation_percent": 0.0,
+      "max_abs_torque_Nm": 27.52631178
+    },
+    "right_j2": {
+      "rmse_rad": 2.6575510213235653e-05,
+      "motion_rmse_rad": 2.8430059905257415e-05,
+      "max_abs_error_rad": 0.00018498900000007978,
+      "max_abs_s_rad_s": 0.01137294875,
+      "within_boundary_percent": 100.0,
+      "torque_saturation_percent": 0.0,
+      "max_abs_torque_Nm": 77.22073475
+    },
+    "right_j3": {
+      "rmse_rad": 2.5926277391435202e-05,
+      "motion_rmse_rad": 2.6631653787174812e-05,
+      "max_abs_error_rad": 0.00015530800000007616,
+      "max_abs_s_rad_s": 0.008360463941,
+      "within_boundary_percent": 100.0,
+      "torque_saturation_percent": 0.0,
+      "max_abs_torque_Nm": 51.84304143
+    },
+    "right_j4": {
+      "rmse_rad": 8.617960382729326e-05,
+      "motion_rmse_rad": 9.569536154678558e-05,
+      "max_abs_error_rad": 0.00027106599999981995,
+      "max_abs_s_rad_s": 0.0239482339,
+      "within_boundary_percent": 100.0,
+      "torque_saturation_percent": 0.0,
+      "max_abs_torque_Nm": 5.815015773
+    },
+    "right_j5": {
+      "rmse_rad": 6.346768226236181e-05,
+      "motion_rmse_rad": 7.444791517320266e-05,
+      "max_abs_error_rad": 0.0002008769999999327,
+      "max_abs_s_rad_s": 0.003435027755,
+      "within_boundary_percent": 100.0,
+      "torque_saturation_percent": 0.0,
+      "max_abs_torque_Nm": 0.8253351336
+    },
+    "right_j6": {
+      "rmse_rad": 3.674758800820522e-05,
+      "motion_rmse_rad": 4.313161611410719e-05,
+      "max_abs_error_rad": 0.00017775620000004544,
+      "max_abs_s_rad_s": 0.003010997754,
+      "within_boundary_percent": 100.0,
+      "torque_saturation_percent": 0.0,
+      "max_abs_torque_Nm": 2.203729362
+    }
+  },
+  "reference_interpolator": "C2_quintic_Hermite",
+  "missing_samples": 0,
+  "benchmark": {
+    "duration_s": 10,
+    "sampling_hz": 500,
+    "initial_error_rad": 0.02,
+    "disturbance_Nm": 2.0,
+    "disturbance_interval_s": [
+      2.5,
+      3.5
+    ],
+    "baseline": "native implicit PD Kp=5000 Kv=500 plus bias; total torque capped",
+    "note": "Same analytic sin^3 reference, initial state, actuator limits and disturbance; one simulated scenario.",
+    "metrics": {
+      "pd": {
+        "rmse_rad": 0.007760200772540547,
+        "max_abs_error_rad": 0.0445171141861,
+        "after_initial_transient_rmse_rad": 0.0077631520193784855
+      },
+      "smc": {
+        "rmse_rad": 0.0013616444871241747,
+        "max_abs_error_rad": 0.020000000000000018,
+        "after_initial_transient_rmse_rad": 7.782526374694989e-05
+      }
+    }
+  },
+  "aggregate_rmse_rad": 5.274257573817986e-05
+}

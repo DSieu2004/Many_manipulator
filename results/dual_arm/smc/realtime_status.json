@@ -1,0 +1,16 @@
+{
+  "recording_closed": true,
+  "sim_time_s": 124.732,
+  "phase": "complete",
+  "source_samples_received": 62367,
+  "display_updates": 972,
+  "updates_before_recording_closed": 971,
+  "refresh_target_hz": 10.0,
+  "recording_rate_hz": 500,
+  "display_source": "growing C++ control_signals.csv; no interpolation",
+  "tab": "Joint positions",
+  "background": "white",
+  "setpoint_color": "blue",
+  "actual_color": "red",
+  "controller": "smc"
+}

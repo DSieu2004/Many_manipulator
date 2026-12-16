@@ -1,0 +1,37 @@
+{
+  "thread_model": "reduced helical constraint; not resolved thread contact",
+  "pitch_m": 0.004,
+  "depth_m": 0.02,
+  "tasks": [
+    {
+      "arm": "left",
+      "object": "bolt_left_1",
+      "target_site": "bolt_left_1_target"
+    },
+    {
+      "arm": "right",
+      "object": "bolt_right_1",
+      "target_site": "bolt_right_1_target"
+    },
+    {
+      "arm": "left",
+      "object": "bolt_left_2",
+      "target_site": "bolt_left_2_target"
+    },
+    {
+      "arm": "right",
+      "object": "bolt_right_2",
+      "target_site": "bolt_right_2_target"
+    },
+    {
+      "arm": "left",
+      "object": "bolt_left_3",
+      "target_site": "bolt_left_3_target"
+    },
+    {
+      "arm": "right",
+      "object": "bolt_right_3",
+      "target_site": "bolt_right_3_target"
+    }
+  ]
+}

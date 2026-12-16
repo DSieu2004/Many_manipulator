@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "joint_controller": "smc",
+  "task_objects": 6,
+  "duration_sim_s": 124.732,
+  "rows": 62367,
+  "sampling_hz": 500,
+  "missing_samples": 0,
+  "gains": {
+    "lambda": 16,
+    "ks": 12,
+    "kr": 8,
+    "phi": 0.04
+  },
+  "aggregate_rmse_rad": 5.274257573817986e-05,
+  "max_abs_error_rad": 0.0002791540000002257,
+  "max_abs_s_rad_s": 0.0239482339,
+  "maximum_joint_saturation_percent": 0.0,
+  "updates_before_recording_closed": 971
+}

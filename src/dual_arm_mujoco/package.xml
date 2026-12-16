@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>dual_arm_mujoco</name>
+  <version>0.1.0</version>
+  <description>Dual UR10e simulation, coordinated cuRoboV2 pick and place, C++ control and continuous signal recording.</description>
+  <maintainer email="maintainer@example.com">Dual Manipulator Maintainer</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>ament_index_cpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>rosgraph_msgs</depend>
+  <depend>rclcpp_action</depend>
+  <depend>control_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <depend>libglfw3-dev</depend>
+  <depend>libpng-dev</depend>
+  <build_depend>libtinyxml2-dev</build_depend>
+  <build_depend>pkg-config</build_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>launch_xml</exec_depend>
+  <exec_depend>python3-pyqt5</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

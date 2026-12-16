@@ -1,0 +1,17 @@
+{
+  "rows": 63501,
+  "sample_rate_hz": 500.0,
+  "first_time_s": 0.0,
+  "last_time_s": 127.0,
+  "duration_sim_s": 127.0,
+  "recording_status": "complete",
+  "missing_physics_samples": 0,
+  "both_arms_action_seconds": 92.786,
+  "both_arms_moving_seconds": 40.740000000000016,
+  "notes": [
+    "All plots use saved 500 Hz physics samples, including holds and gripper phases.",
+    "ctrl is a position reference in radians for arm actuators, not a torque input.",
+    "Total arm torque is actuator PD generalized torque plus applied gravity/Coriolis feedforward.",
+    "Gripper actuator-force units follow the upstream tendon model; aperture is only an estimate."
+  ]
+}

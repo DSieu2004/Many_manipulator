@@ -1,0 +1,11 @@
+{
+  "description": "Sequential rear (+Y) to front (-Y); alternate left and right arms.",
+  "tasks": [
+    {"arm": "left", "object": "red_cube", "target_site": "red_cube_place_target"},
+    {"arm": "right", "object": "blue_cube", "target_site": "blue_cube_place_target"},
+    {"arm": "left", "object": "red_cube_2", "target_site": "red_cube_2_place_target"},
+    {"arm": "right", "object": "blue_cube_2", "target_site": "blue_cube_2_place_target"},
+    {"arm": "left", "object": "red_cube_3", "target_site": "red_cube_3_place_target"},
+    {"arm": "right", "object": "blue_cube_3", "target_site": "blue_cube_3_place_target"}
+  ]
+}

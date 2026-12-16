@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "duration_sim_s": 127,
+  "previous_duration_sim_s": 211.1,
+  "cycle_time_reduction_percent": 39.838938891520606,
+  "planning_phase_sim_s": 14.365999999999996,
+  "previous_planning_phase_sim_s": 65.48,
+  "collision_check_phase_sim_s": 3.1660000000000004,
+  "controller_trajectories": 19,
+  "previous_controller_trajectories": 33,
+  "rows": 63501,
+  "sampling_hz": 500,
+  "missing_physics_samples": 0,
+  "live_updates_before_end": 1020,
+  "theme": {
+    "background": "white",
+    "setpoint": "blue",
+    "actual": "red"
+  },
+  "cuda_graph": true,
+  "cartesian_prepare_wall_seconds": 3.7466382840084407,
+  "joined_phase_segments": [
+    3,
+    3,
+    3
+  ]
+}

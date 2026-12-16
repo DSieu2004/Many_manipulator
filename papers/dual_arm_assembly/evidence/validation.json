@@ -1,0 +1,20 @@
+{
+  "source_run": "20261030_160519_654863205",
+  "success": true,
+  "completed_jobs": 6,
+  "handoff_identity_and_exclusion_verified": true,
+  "rows": 122276,
+  "sample_rate_hz": 500.0,
+  "simulation_duration_s": 244.55,
+  "feeder_moving_while_installer_spinning_s": 46.71,
+  "overlap_thresholds": {
+    "left_joint_speed_norm_rad_s": 0.01,
+    "right_spindle_speed_rad_s": 0.05,
+    "requires_both_arm_actions": true
+  },
+  "joint_rmse_rad": 3.835567543846874e-05,
+  "joint_peak_error_rad": 0.00027142199999996564,
+  "max_final_xy_error_m": 0.0008003406765675003,
+  "max_final_z_error_m": 0.000922661317041662,
+  "live_updates_before_recording_closed": 1782
+}

@@ -1,0 +1,12 @@
+build/
+install/
+log/
+.deps/
+.venv/
+__pycache__/
+MUJOCO_LOG.TXT
+*.png
+src/dual_arm_mujoco/models/vendor/
+reports/*/generated_robot/
+.backup/
+reports/

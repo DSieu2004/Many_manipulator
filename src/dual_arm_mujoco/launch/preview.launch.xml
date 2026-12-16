@@ -1,0 +1,20 @@
+<launch>
+  <arg name="paused" default="true"/>
+  <arg name="control_enabled" default="false"/>
+  <arg name="require_nvidia" default="true"/>
+  <arg name="headless" default="false"/>
+  <arg name="steps" default="5000"/>
+  <arg name="quit_after_seconds" default="0.0"/>
+  <arg name="snapshot_path" default=""/>
+  <set_env name="__NV_PRIME_RENDER_OFFLOAD" value="1"/>
+  <set_env name="__GLX_VENDOR_LIBRARY_NAME" value="nvidia"/>
+  <node pkg="dual_arm_mujoco" exec="mujoco_viewer" name="dual_arm_mujoco" output="screen">
+    <param name="paused" value="$(var paused)"/>
+    <param name="control_enabled" value="$(var control_enabled)"/>
+    <param name="require_nvidia" value="$(var require_nvidia)"/>
+    <param name="headless" value="$(var headless)"/>
+    <param name="steps" value="$(var steps)"/>
+    <param name="quit_after_seconds" value="$(var quit_after_seconds)"/>
+    <param name="snapshot_path" value="$(var snapshot_path)"/>
+  </node>
+</launch>

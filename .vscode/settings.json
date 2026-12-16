@@ -1,0 +1,31 @@
+{
+    "cmake.sourceDirectory": "/home/dinhsieu/dual_manipulator/src/dual_arm_mujoco",
+    "latex-workshop.latex.tools": [
+        {
+            "name": "tectonic-project",
+            "command": "%WORKSPACE_FOLDER%/.deps/tectonic-0.17.0/tectonic",
+            "args": [
+                "--synctex",
+                "--keep-logs",
+                "--outdir",
+                "%OUTDIR%",
+                "%DOC%"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "Tectonic (Vietnamese PDF)",
+            "tools": [
+                "tectonic-project"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipe.default": "first",
+    "latex-workshop.latex.outDir": "%DIR%/build",
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.view.pdf.viewer": "tab",
+    "workbench.editorAssociations": {
+        "*.pdf": "pdf.preview"
+    }
+}

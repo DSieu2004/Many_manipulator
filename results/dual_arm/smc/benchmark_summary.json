@@ -1,0 +1,24 @@
+{
+  "duration_s": 10,
+  "sampling_hz": 500,
+  "initial_error_rad": 0.02,
+  "disturbance_Nm": 2.0,
+  "disturbance_interval_s": [
+    2.5,
+    3.5
+  ],
+  "baseline": "native implicit PD Kp=5000 Kv=500 plus bias; total torque capped",
+  "note": "Same analytic sin^3 reference, initial state, actuator limits and disturbance; one simulated scenario.",
+  "metrics": {
+    "pd": {
+      "rmse_rad": 0.007760200772540547,
+      "max_abs_error_rad": 0.0445171141861,
+      "after_initial_transient_rmse_rad": 0.0077631520193784855
+    },
+    "smc": {
+      "rmse_rad": 0.0013616444871241747,
+      "max_abs_error_rad": 0.020000000000000018,
+      "after_initial_transient_rmse_rad": 7.782526374694989e-05
+    }
+  }
+}

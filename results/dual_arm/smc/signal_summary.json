@@ -1,0 +1,18 @@
+{
+  "rows": 62367,
+  "sample_rate_hz": 500.0,
+  "first_time_s": 0.0,
+  "last_time_s": 124.732,
+  "duration_sim_s": 124.732,
+  "recording_status": "complete",
+  "missing_physics_samples": 0,
+  "both_arms_action_seconds": 90.398,
+  "both_arms_moving_seconds": 37.16600000000002,
+  "controller": "smc",
+  "notes": [
+    "All plots use saved 500 Hz physics samples, including holds and gripper phases.",
+    "SMC arm ctrl is commanded torque in Nm; angle references are recorded separately.",
+    "SMC total torque is direct motor torque; no separate arm bias injection or native PD.",
+    "Gripper actuator-force units follow the upstream tendon model; aperture is only an estimate."
+  ]
+}
