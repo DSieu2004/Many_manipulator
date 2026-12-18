@@ -10,3 +10,6 @@ src/dual_arm_mujoco/models/vendor/
 reports/*/generated_robot/
 .backup/
 reports/
+
+# textures the conveyor scene loads
+!src/dual_arm_mujoco/models/textures/*.png

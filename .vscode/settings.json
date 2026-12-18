@@ -27,5 +27,6 @@
     "latex-workshop.view.pdf.viewer": "tab",
     "workbench.editorAssociations": {
         "*.pdf": "pdf.preview"
-    }
+    },
+    "python-envs.defaultEnvManager": "ms-python.python:venv"
 }

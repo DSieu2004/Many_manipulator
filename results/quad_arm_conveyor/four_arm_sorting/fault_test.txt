@@ -1,0 +1,7 @@
+ok   steady                       sorted 34 wrong 0 rejected 0 missed 0 stops 0 contact stops 0 robot-item contacts 0 per arm 9 9 9 8
+ok   pushed arms                  sorted 34 wrong 0 rejected 0 missed 0 stops 5 contact stops 3 robot-item contacts 51 per arm 8 8 9 9
+  c / item_18_blue_cylinder: 362
+ok   failed grasps                sorted 32 wrong 0 rejected 1 missed 2 stops 0 contact stops 0 robot-item contacts 0 per arm 9 9 10 8
+ok   one arm out of service       sorted 33 wrong 0 rejected 0 missed 0 stops 1 contact stops 0 robot-item contacts 0 per arm 10 10 1 13
+ok   belt stops and restarts      sorted 27 wrong 0 rejected 0 missed 0 stops 0 contact stops 0 robot-item contacts 0 per arm 8 5 8 6
+bin exchange: ok, 15 bins exchanged, sorted 53 wrong 0 rejected 0

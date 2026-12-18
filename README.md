@@ -6,7 +6,7 @@ cuRobo (lập quỹ đạo trên GPU) và bộ điều khiển trượt SMC. Có
 | Project | Nội dung | Trạng thái | Bài báo |
 | --- | --- | --- | --- |
 | **A. Hai tay lắp bu-lông** | Tay trái cấp ốc, tay phải nhận và vặn 6 bu-lông | Hoàn thành | [PDF](papers/dual_arm_assembly/build/dual_arm_report.pdf) |
-| **B. Bốn tay phân loại trên băng tải** | 4 tay quanh băng tải, gắp vật bỏ vào thùng theo màu | Đã có sorter trong mô phỏng; cần chạy xác nhận tỷ lệ gắp/phân loại | [PDF tiếng Việt](papers/quad_arm_conveyor/build/conveyor_report.pdf) · [PDF English](papers/quad_arm_conveyor/build/conveyor_report_en.pdf) |
+| **B. Bốn tay phân loại trên băng tải** | 4 tay quanh băng tải, gắp vật bỏ vào thùng theo màu | Đạt trong mô phỏng với [four_arm_sorting](src/four_arm_sorting/README.md): 10 phút × 3 seed, 0 sai, 0 reject, 39,3 chu kỳ/phút | [Bài báo nghiên cứu](papers/quad_arm_conveyor/build/four_arm_conveyor_sorting_paper.pdf) |
 
 ## Cấu trúc thư mục
 
@@ -14,12 +14,12 @@ cuRobo (lập quỹ đạo trên GPU) và bộ điều khiển trượt SMC. Có
 src/dual_arm_mujoco/     Mã nguồn ROS 2 dùng chung (simulator C++ N tay, SMC, planner Python, model, launch)
 scripts/                 Script dùng chung: build.sh, setup_deps.sh, setup_curobo.sh, clean_logs.py
 scripts/dual_arm/        Project A: chạy lắp ráp, demo gắp-thả hộp, sinh scene, đánh giá
-scripts/quad_arm/        Project B: xem trạm băng tải, sinh scene, đo khả thi
+src/four_arm_sorting/    Project B: thư viện tự viết và sorter 4 tay, không dùng cuRobo
 docs/setup.md            Cài đặt môi trường (dùng chung)
 docs/dual_arm/           Tài liệu project A: lắp ráp, phối hợp, SMC, demo hộp
 docs/quad_arm_conveyor.md  Tài liệu project B
 papers/dual_arm_assembly/  Bài báo LaTeX project A (+ build.sh)
-papers/quad_arm_conveyor/  Bài báo LaTeX project B, bản Việt và Anh (+ build.sh)
+papers/quad_arm_conveyor/  Bài báo LaTeX project B, tiếng Anh (+ build.sh)
 results/dual_arm/        Kết quả đã lưu của project A: cooperative/, smc/, pd_baseline/
 results/quad_arm_conveyor/ Kết quả đã lưu của project B
 reports/                 Dữ liệu thô 500 Hz của từng lần chạy (có thể bị dọn tự động)
@@ -170,14 +170,11 @@ Chi tiết: [demo hộp, giao diện ROS 2 và kiểm thử](docs/dual_arm/pick_
 # Project B — Bốn tay phân loại trên băng tải
 
 Bốn tay A, B (phía sau) và C, D (phía trước) đặt quanh một băng tải dài 3,2 m; mỗi phía có
-một hàng 4 thùng màu. Hiện đã có bố trí trạm, hạ tầng điều khiển N tay và phép đo khả thi
-(4 tay cùng chuyển động nhanh hơn 3,58 lần so với đi lần lượt). Băng tải đã chạy: vật được cấp
-từ kệ, đi theo băng nhờ ma sát ở 0,10 m/s và rơi vào thùng loại nếu không ai gắp. Có sẵn sorter ROS 2 cho 4 tay; cần chạy đánh giá để xác nhận tỷ lệ gắp và phân loại.
+một hàng 4 thùng màu. Băng tải đã chạy: vật được cấp
+từ kệ, đi theo băng nhờ ma sát ở 0,10 m/s và rơi vào thùng loại nếu không ai gắp. Sorter chính là package [four_arm_sorting](src/four_arm_sorting/README.md), tự viết, không dùng cuRobo.
 
 ```bash
-./scripts/quad_arm/conveyor_preview.sh                     # mở trạm, băng tải chạy
-./scripts/quad_arm/conveyor_preview.sh belt_speed:=0.2     # băng nhanh hơn
-./scripts/quad_arm/conveyor_sort.sh run_seconds:=180.0     # 4 tay tự gắp và phân loại
+./src/four_arm_sorting/scripts/build.sh && ./src/four_arm_sorting/scripts/sort.sh   # 4 tay tự gắp và phân loại (four_arm_sorting)
 ```
 
 Chi tiết: [docs/quad_arm_conveyor.md](docs/quad_arm_conveyor.md).

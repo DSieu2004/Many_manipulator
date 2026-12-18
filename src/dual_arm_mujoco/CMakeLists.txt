@@ -46,7 +46,7 @@ target_link_libraries(mujoco_viewer "${MUJOCO_LIBRARY}" glfw OpenGL::GL PNG::PNG
 ament_target_dependencies(mujoco_viewer rclcpp ament_index_cpp sensor_msgs rosgraph_msgs rclcpp_action control_msgs geometry_msgs trajectory_msgs std_msgs std_srvs)
 set_target_properties(mujoco_viewer PROPERTIES INSTALL_RPATH "${MUJOCO_LIBRARY_DIR}")
 install(TARGETS mujoco_viewer DESTINATION lib/${PROJECT_NAME})
-install(PROGRAMS planner/sequential_pick_place.py planner/parallel_pick_place.py planner/assembly.py planner/cooperative_assembly.py planner/realtime_plot.py planner/conveyor_sorting.py DESTINATION lib/${PROJECT_NAME})
+install(PROGRAMS planner/sequential_pick_place.py planner/parallel_pick_place.py planner/assembly.py planner/cooperative_assembly.py planner/realtime_plot.py DESTINATION lib/${PROJECT_NAME})
 install(FILES planner/scene_model.py planner/evaluation.py planner/plot_control_signals.py planner/run_retention.py planner/motion_segments.py planner/cooperative_state.py DESTINATION lib/${PROJECT_NAME})
 install(DIRECTORY models launch DESTINATION share/${PROJECT_NAME})
 install(FILES "${COMPOSED_MODEL}" DESTINATION share/${PROJECT_NAME}/models)

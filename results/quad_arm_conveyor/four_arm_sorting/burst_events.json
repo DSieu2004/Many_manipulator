@@ -1,0 +1,75 @@
+[
+ {
+  "time": 67.65,
+  "event": "fault",
+  "type": "push",
+  "arm": "d",
+  "value": -400.0
+ },
+ {
+  "time": 67.656,
+  "event": "contact",
+  "arm": "d",
+  "torque": 27.844406
+ },
+ {
+  "time": 67.656,
+  "event": "stopped",
+  "arm": "d",
+  "item": "item_15_green_box",
+  "start": 66.6832,
+  "hover": 68.4632,
+  "release": 70.5311
+ },
+ {
+  "time": 67.656,
+  "event": "stopped",
+  "arm": "b",
+  "item": "item_21_red_sphere",
+  "start": 67.35,
+  "hover": 70.0897,
+  "release": 71.9389
+ },
+ {
+  "time": 67.656,
+  "event": "stopped",
+  "arm": "a",
+  "item": "item_18_blue_cylinder",
+  "start": 62.9734,
+  "hover": 65.7134,
+  "release": 69.0734
+ },
+ {
+  "time": 67.96,
+  "event": "fault",
+  "type": "push",
+  "arm": "a",
+  "value": 300.0
+ },
+ {
+  "time": 68.33,
+  "event": "fault",
+  "type": "push",
+  "arm": "b",
+  "value": 300.0
+ },
+ {
+  "time": 68.96,
+  "event": "recovered",
+  "arm": "b"
+ },
+ {
+  "time": 68.96,
+  "event": "recovered",
+  "arm": "d"
+ },
+ {
+  "time": 69.12,
+  "event": "recovered",
+  "arm": "a",
+  "item": "item_18_blue_cylinder",
+  "start": 62.9734,
+  "hover": 65.7134,
+  "release": 69.8558
+ }
+]

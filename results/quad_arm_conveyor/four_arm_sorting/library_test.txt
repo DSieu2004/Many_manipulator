@@ -1,0 +1,9 @@
+TCP position vs MuJoCo [m]                                 1.93e-15 (limit 0.0001) ok
+TCP rotation vs MuJoCo                                     3.46e-15 (limit 1e-06) ok
+IK round trip, every returned solution                     9.84e-15 (limit 1e-09) ok
+IK misses the generating configuration [count]             0 (limit 0) ok
+inertia matrix vs MuJoCo [kg m^2]                          2.63e-06 (limit 0.02) ok
+gravity/Coriolis bias vs MuJoCo [Nm]                       1.56e-05 (limit 0.15) ok
+arm/arm distance pairs compared: 520
+capsule distance exceeds mesh distance by at most [m]      5.55e-16 (limit 0.005) ok
+cutting a trajectory keeps the same motion                 5.25e-15 (limit 1e-09) ok

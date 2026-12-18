@@ -1,0 +1,15 @@
+{
+ "belt_speed_m_s": 0.1500, "spawn_period_s": 1.5000, "seed": 1,
+ "sim_s": 600.0020, "wall_s": 104.4215,
+ "spawned": 399, "sorted_right": 393, "sorted_wrong": 0, "rejected": 0, "dropped": 0, "left_in_cell": 6,
+ "sorted_fraction": 1.0000,
+ "picks": 395, "missed": 0, "aborted": 0, "stops": 2, "contact_stops": 1, "per_arm": [100, 97, 100, 98],
+ "items_per_min": 39.2999,
+ "fraction_0_to_4_arms_moving": [0.0011, 0.0071, 0.0323, 0.2476, 0.7119],
+ "busy_fraction": [0.9210, 0.7956, 0.9628, 0.8019],
+ "robot_contact_steps": 0, "robot_item_contact_steps": 45, "min_clearance_in_stop_m": 0.0885, "link_deviation_free_max_m": 0.0044, "link_deviation_free_rms_m": 0.0002, "link_deviation_stop_max_m": 0.0038, "actual_arm_distance_min_m": 0.0392, "actual_arm_distance_in_stop_m": 0.0884, "deepest_contact_m": -0.0001, "contact_pairs": {"d / item_16_yellow_box": 620},
+ "min_arm_clearance_m": 0.0400,
+ "plans": 1503, "plans_rejected": 1105, "plan_ms_mean": 6.1997, "plan_ms_max": 15.9145, "decision_ms_max": 17.8585,
+ "tracking_rms_rad": 2.1193e-04, "tracking_peak_rad": 1.2240e-02,
+ "peak_torque_ratio": 0.5054, "saturated_updates": 0, "peak_external_torque_nm": 41.5641
+}

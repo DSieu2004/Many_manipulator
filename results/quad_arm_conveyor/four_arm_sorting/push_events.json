@@ -1,0 +1,29 @@
+[
+ {
+  "time": 25.002,
+  "event": "fault",
+  "type": "push",
+  "arm": "b",
+  "value": 300.0
+ },
+ {
+  "time": 25.008,
+  "event": "contact",
+  "arm": "b",
+  "torque": 23.792047
+ },
+ {
+  "time": 25.008,
+  "event": "stopped",
+  "arm": "b",
+  "item": "item_08_yellow_cylinder",
+  "start": 24.3774,
+  "hover": 26.9588,
+  "release": 29.1205
+ },
+ {
+  "time": 26.31,
+  "event": "recovered",
+  "arm": "b"
+ }
+]

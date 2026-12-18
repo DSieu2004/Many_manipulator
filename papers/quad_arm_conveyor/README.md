@@ -1,27 +1,23 @@
-# Bài báo: trạm phân loại băng tải 4 tay UR10e
+# Continuous Four-Arm Conveyor Sorting With Space-Time Reservation
 
-Có hai bản: tiếng Việt [conveyor_report.tex](conveyor_report.tex) và tiếng Anh
-[conveyor_report_en.tex](conveyor_report_en.tex). Mở file .tex trong VS Code. LaTeX Workshop dùng công thức
-"Tectonic (Vietnamese PDF)" của workspace và tự biên dịch khi lưu. PDF nằm ở
-[build/conveyor_report.pdf](build/conveyor_report.pdf) và
-[build/conveyor_report_en.pdf](build/conveyor_report_en.pdf).
+IEEEtran journal-format manuscript on the `four_arm_sorting` project.
 
-Biên dịch cả hai bản từ terminal: `./papers/quad_arm_conveyor/build.sh`
+- Source: [four_arm_conveyor_sorting_paper.tex](four_arm_conveyor_sorting_paper.tex)
+- PDF: [build/four_arm_conveyor_sorting_paper.pdf](build/four_arm_conveyor_sorting_paper.pdf)
 
-Hình có hai bộ nhãn (`figures/*.pdf` tiếng Việt, `figures/*_en.pdf` tiếng Anh);
-`prepare_figures.py` sinh cả hai, `render_layout.py vi|en` sinh ảnh bố trí.
-
-## Tái tạo số liệu
+## Rebuild
 
 ```bash
-.venv/bin/python scripts/quad_arm/conveyor_feasibility.py reach      # bản đồ tầm với
-.venv/bin/python scripts/quad_arm/conveyor_feasibility.py plan       # lập quỹ đạo đơn tay + 24 DOF + tuần tự
-# chạy mujoco_viewer (SMC, ghi dữ liệu) rồi:
-.venv/bin/python scripts/quad_arm/conveyor_feasibility.py execute
-.venv/bin/python scripts/quad_arm/conveyor_feasibility.py evaluate --run reports/conveyor/<run>
-MUJOCO_GL=egl .venv/bin/python papers/quad_arm_conveyor/prepare_figures.py reports/conveyor/<run>
+python3 src/four_arm_sorting/scripts/paper_runs.py                      # experiments, over an hour (optional)
+.venv/bin/python papers/quad_arm_conveyor/prepare_summary_figures.py    # figures, table rows, numbers
+./papers/quad_arm_conveyor/build.sh                                     # PDF
 ```
 
-Mọi con số trong bài lấy từ `metrics.tex` do `prepare_figures.py` sinh ra.
-Phiên thực thi đã phân tích: `reports/conveyor/20261214_143449_feasibility` (dữ liệu thô đã xóa;
-hình, số liệu và `metrics.tex` đã lưu sẵn nên bài vẫn biên dịch được).
+The second command reads the stored results in `results/quad_arm_conveyor/four_arm_sorting`.
+Fig. 1 comes from `render_layout.py`. Numbers in the tables and most numbers in the text are generated macros;
+the sentences that interpret them, and a few values in them, are written by hand, so check the text after new runs.
+
+## Before submission
+
+Add the corresponding author e-mail, choose a target journal, and check its author requirements.
+`IEEEtran.cls` is version 1.8b from [CTAN](https://ctan.org/pkg/ieeetran) (LPPL 1.3).
